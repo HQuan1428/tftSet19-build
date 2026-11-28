@@ -233,6 +233,42 @@
       line-height: 1.5;
     }
     .effect-milestone { color: var(--gold); font-weight: 700; }
+    #matrix-heading { margin: 0; font-size: 1.25rem; }
+    #matrix-help { margin: 4px 0 12px; color: var(--muted); font-size: .88rem; }
+    .matrix-scroll {
+      position: relative;
+      isolation: isolate;
+      overflow: auto;
+      max-height: min(70vh, 760px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .matrix-table { min-width: 1510px; }
+    .matrix-table th, .matrix-table td {
+      padding: 8px 5px;
+      text-align: center;
+      vertical-align: middle;
+      border-inline-end: 1px solid var(--border);
+    }
+    .matrix-table tr > :last-child { border-inline-end: 0; }
+    .matrix-table thead th { white-space: normal; color: var(--text); }
+    .matrix-table th:first-child {
+      position: sticky;
+      left: 0;
+      width: 128px;
+    }
+    .matrix-table thead th:first-child { z-index: 2; }
+    .matrix-table tbody th { z-index: 1; background: var(--panel-strong); color: var(--text); font-size: .8rem; }
+    .matrix-table th img {
+      display: block;
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      margin: 0 auto 4px;
+    }
+    .matrix-table .matrix-champions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+    .matrix-champions .unit-trigger { width: 44px; color: var(--text); font-size: .72rem; }
+    .matrix-empty { color: #897f99; }
     .cashout-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
     .cashout-heading h3, .cashout-rewards-heading { margin: 0; font-size: 1.2rem; }
     .cashout-heading strong { color: var(--gold); font-size: .85rem; }
@@ -535,9 +571,9 @@
     @media (max-width: 760px) {
       .hero { min-height: clamp(184px, 54vw, 255px); margin-block: 14px 22px; padding: 16px; border-radius: 14px; }
       .table-frame { border: 0; }
-      table, tbody { display: block; background: transparent; }
-      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      tbody tr, tbody tr:nth-child(even) {
+      #traits, #traits tbody { display: block; background: transparent; }
+      #traits thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #traits tbody tr, #traits tbody tr:nth-child(even) {
         display: grid;
         grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
         align-items: start;
@@ -548,7 +584,7 @@
         border-radius: 12px;
         background: var(--panel);
       }
-      tbody th, tbody td { display: block; min-width: 0; padding: 0; border: 0; }
+      #traits tbody th, #traits tbody td { display: block; min-width: 0; padding: 0; border: 0; }
       .effects, .lineup { grid-column: 1 / -1; }
       .lineup { padding-top: 8px; border-top: 1px solid var(--border); }
       .champions { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); }
@@ -581,9 +617,17 @@
           <button type="button" data-filter="he" aria-pressed="false" aria-controls="traits">Hệ</button>
           <button type="button" data-filter="economy" aria-pressed="false" aria-controls="traits economy-units">Kinh tế</button>
           <button type="button" data-filter="true-damage" aria-pressed="false" aria-controls="true-damage-cashout">True Damage</button>
+          <button type="button" data-filter="matrix" aria-pressed="false" aria-controls="trait-matrix">Ma trận tộc/hệ</button>
           <button type="button" data-filter="solo" aria-pressed="false" aria-controls="traits">Độc nhất</button>
         </div>
       </div>
+      <section id="trait-matrix" aria-labelledby="matrix-heading" hidden>
+        <h3 id="matrix-heading">Ma trận tộc/hệ</h3>
+        <p id="matrix-help">Hàng là tộc, cột là hệ. Cuộn ngang để xem thêm hệ, chọn chân dung để xem chi tiết tướng.</p>
+        <div class="matrix-scroll" role="region" aria-labelledby="matrix-heading" tabindex="0">
+          <table class="matrix-table" aria-labelledby="matrix-heading" aria-describedby="matrix-help"></table>
+        </div>
+      </section>
       <section id="true-damage-cashout" aria-labelledby="cashout-heading" hidden>
         <div class="cashout-heading">
           <h3 id="cashout-heading">Nổ Hào Nhoáng · True Damage</h3>
@@ -1819,6 +1863,8 @@
     const overview = table.closest("main");
     const economyUnits = document.querySelector("#economy-units");
     const cashout = document.querySelector("#true-damage-cashout");
+    const matrix = document.querySelector("#trait-matrix");
+    const matrixTable = matrix.querySelector("table");
     const filters = [...document.querySelectorAll("[data-filter]")];
     const normalize = text => text.toLowerCase().normalize("NFD")
       .replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "");
@@ -1837,14 +1883,19 @@
     function update() {
       hideDetails();
       const isCashout = active === "true-damage";
+      const isMatrix = active === "matrix";
       cashout.hidden = !isCashout;
-      search.closest(".search").hidden = isCashout;
-      if (isCashout) {
+      matrix.hidden = !isMatrix;
+      search.closest(".search").hidden = isCashout || isMatrix;
+      if (isCashout || isMatrix) {
         table.hidden = true;
         traitFrame.hidden = true;
         economyUnits.hidden = true;
         empty.hidden = true;
-        status.textContent = "True Damage · 12 mốc nổ Hào Nhoáng";
+        if (isMatrix && !matrixTable.rows.length) renderMatrix();
+        status.textContent = isMatrix
+          ? "Ma trận tộc/hệ"
+          : "True Damage · 12 mốc nổ Hào Nhoáng";
         return;
       }
       const query = normalize(search.value);
@@ -1954,6 +2005,52 @@
         item.append(button);
       }
     }
+
+    function renderMatrix() {
+      const axes = { toc: [], he: [] };
+      for (const { row, group } of rows) {
+        if (group === "solo") continue;
+        const unitsBySlug = new Map([...row.querySelectorAll("[data-unit]")].map(button => [button.dataset.unit, button]));
+        axes[group].push({
+          name: row.querySelector(".trait-name").textContent,
+          icon: row.querySelector(".trait img"),
+          units: unitsBySlug
+        });
+      }
+
+      function addHeader(row, scope, label, icon) {
+        const cell = document.createElement("th");
+        cell.scope = scope;
+        if (icon) cell.append(icon.cloneNode());
+        cell.append(label);
+        row.append(cell);
+      }
+
+      const header = matrixTable.createTHead().insertRow();
+      addHeader(header, "col", "Tộc / Hệ");
+      for (const trait of axes.he) addHeader(header, "col", trait.name, trait.icon);
+
+      const body = matrixTable.createTBody();
+      for (const origin of axes.toc) {
+        const row = body.insertRow();
+        addHeader(row, "row", origin.name, origin.icon);
+        for (const role of axes.he) {
+          const cell = row.insertCell();
+          const common = [...origin.units].filter(([slug]) => role.units.has(slug));
+          if (common.length === 0) {
+            cell.className = "matrix-empty";
+            cell.textContent = "—";
+            continue;
+          }
+          const champions = document.createElement("div");
+          champions.className = "matrix-champions";
+          champions.append(...common.map(([, button]) => button.cloneNode(true)));
+          cell.append(champions);
+        }
+      }
+    }
+
+    matrix.querySelector(".matrix-scroll").addEventListener("scroll", hideDetails, { passive: true });
 
     const economyCards = [
       ["qiyana", "Khi vòng đổi sang màu vàng, tung chiêu nhận 1 vàng."],
