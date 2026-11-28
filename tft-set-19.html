@@ -233,6 +233,41 @@
       line-height: 1.5;
     }
     .effect-milestone { color: var(--gold); font-weight: 700; }
+    .cashout-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
+    .cashout-heading h3, .cashout-rewards-heading { margin: 0; font-size: 1.2rem; }
+    .cashout-heading strong { color: var(--gold); font-size: .85rem; }
+    .cashout-sides, .cashout-tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+      gap: 12px;
+    }
+    .cashout-sides article, .cashout-tier {
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      padding: 14px;
+    }
+    .cashout-sides article { border-top: 2px solid var(--accent); }
+    .cashout-sides article + article { border-top-color: var(--gold); }
+    .cashout-sides h4, .cashout-tier h4 { margin: 0 0 8px; font-size: 1rem; }
+    .cashout-sides p, .cashout-note { color: var(--muted); font-size: .9rem; }
+    .cashout-sides p { margin: 6px 0 0; }
+    .cashout-note { margin: 12px 0; }
+    .cashout-rewards-heading { margin-top: 20px; }
+    .cashout-tier h4 { color: var(--gold); }
+    .cashout-tier h4 span { color: var(--muted); font-weight: 500; font-size: .85rem; }
+    .cashout-tier ul { margin: 0; padding: 0; list-style: none; }
+    .cashout-tier li {
+      display: grid;
+      grid-template-columns: 4.15rem minmax(0, 1fr);
+      gap: 8px;
+      padding-block: 8px;
+      border-top: 1px solid var(--border);
+      font-size: .9rem;
+      overflow-wrap: anywhere;
+    }
+    .cashout-tier li > strong { color: var(--accent); font-variant-numeric: tabular-nums; }
     .economy-note { display: none; margin: 0; }
     .economy-view .effect-list { display: none; }
     .economy-view .economy-note { display: block; }
@@ -496,9 +531,138 @@
           <button type="button" data-filter="toc" aria-pressed="false" aria-controls="traits">Tộc</button>
           <button type="button" data-filter="he" aria-pressed="false" aria-controls="traits">Hệ</button>
           <button type="button" data-filter="economy" aria-pressed="false" aria-controls="traits economy-units">Kinh tế</button>
+          <button type="button" data-filter="true-damage" aria-pressed="false" aria-controls="true-damage-cashout">True Damage</button>
           <button type="button" data-filter="solo" aria-pressed="false" aria-controls="traits">Độc nhất</button>
         </div>
       </div>
+      <section id="true-damage-cashout" aria-labelledby="cashout-heading" hidden>
+        <div class="cashout-heading">
+          <h3 id="cashout-heading">Nổ Hào Nhoáng · True Damage</h3>
+          <strong>PBE 19.1e</strong>
+        </div>
+        <div class="cashout-sides">
+          <article>
+            <h4>Mặt A · Chuỗi thắng</h4>
+            <p><strong>Mốc 3</strong> · +15 khi thắng, +2 mỗi hạ gục của tướng True Damage. Gây thêm 18% sát thương chuẩn.</p>
+            <p><strong>Mốc 5</strong> · +20 khi thắng, +4 mỗi hạ gục. Gây thêm 30% sát thương chuẩn.</p>
+            <p><strong>Kim Cương</strong> · Gây thêm 99% sát thương chuẩn và nhân đôi Hào Nhoáng nhận được.</p>
+          </article>
+          <article>
+            <h4>Mặt B · Chuỗi thua</h4>
+            <p><strong>Mốc 3</strong> · +20 khi thua, cộng thêm 4 theo mỗi trận thua liên tiếp ở Mặt B. Bốn trận thua đầu cho 24 → 28 → 32 → 36 điểm. Khi thắng, mất 20% Hào Nhoáng đang có.</p>
+            <p><strong>Mốc 5</strong> · Sau giao tranh, hồi 2 Máu người chơi và nhận 2 XP.</p>
+            <p><strong>Kim Cương</strong> · Gây thêm 99% sát thương chuẩn và rơi vàng khi tướng True Damage hạ gục.</p>
+          </article>
+        </div>
+        <p class="cashout-note">Đổi Mặt A/B trong giai đoạn chuẩn bị. Cứ 4 giao tranh với người chơi, bạn có thể nổ quà theo mốc đã đạt hoặc giữ điểm để lên mốc cao hơn.</p>
+        <h3 class="cashout-rewards-heading">Mốc điểm và quà thưởng</h3>
+        <p class="cashout-note">Hai mặt dùng chung bảng quà. Mỗi lần nổ nhận <strong>một gói</strong> theo xác suất ghi bên cạnh. Các món nối bằng dấu + nằm trong cùng một gói.</p>
+        <div class="cashout-tiers">
+          <article class="cashout-tier" data-bling="0">
+            <h4>0 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>50%</strong><span>Dụng Cụ Tháo Trang Bị</span></li>
+                <li><strong>50%</strong><span>Búa Rèn</span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="30">
+            <h4>30 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>33,33%</strong><span><span class="effect-stat effect-stat--gold">2 vàng</span></span></li>
+                <li><strong>33,33%</strong><span>1 tướng 2 vàng ngẫu nhiên</span></li>
+                <li><strong>33,33%</strong><span>Qiyana</span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="60">
+            <h4>60 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>33,33%</strong><span>1 tướng 2 vàng ngẫu nhiên + 1 tướng 3 vàng ngẫu nhiên</span></li>
+                <li><strong>33,33%</strong><span><span class="effect-stat effect-stat--gold">5 vàng</span></span></li>
+                <li><strong>33,33%</strong><span>Máy Sao Chép Tướng Cỡ Nhỏ</span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="100">
+            <h4>100 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>25%</strong><span>1 trang bị thành phần</span></li>
+                <li><strong>25%</strong><span><span class="effect-stat effect-stat--gold">9 vàng</span></span></li>
+                <li><strong>25%</strong><span>3 tướng 3 vàng ngẫu nhiên</span></li>
+                <li><strong>25%</strong><span><span class="effect-stat effect-stat--gold">3 vàng</span> + 2 tướng True Damage giá 3 vàng</span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="150">
+            <h4>150 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>25%</strong><span><span class="effect-stat effect-stat--gold">6 vàng</span> + 2 tướng 3 vàng ngẫu nhiên</span></li>
+                <li><strong>25%</strong><span><span class="effect-stat effect-stat--gold">5 vàng</span> + Máy Sao Chép Tướng Cỡ Nhỏ</span></li>
+                <li><strong>25%</strong><span>1 trang bị thành phần + <span class="effect-stat effect-stat--gold">4 vàng</span></span></li>
+                <li><strong>25%</strong><span>Qiyana + Ekko + 1 trang bị thành phần ngẫu nhiên</span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="225">
+            <h4>225 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>25%</strong><span><span class="effect-stat effect-stat--gold">2 vàng</span> + 1 Ấn ngẫu nhiên</span></li>
+                <li><strong>25%</strong><span>1 trang bị thành phần + 1 tướng 4 vàng ngẫu nhiên + <span class="effect-stat effect-stat--gold">4 vàng</span></span></li>
+                <li><strong>25%</strong><span>2 trang bị thành phần ngẫu nhiên</span></li>
+                <li><strong>25%</strong><span>1 trang bị thành phần ngẫu nhiên + <span class="effect-stat effect-stat--gold">12 vàng</span></span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="300">
+            <h4>300 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>25%</strong><span>2 trang bị thành phần khác nhau + <span class="effect-stat effect-stat--gold">10 vàng</span></span></li>
+                <li><strong>25%</strong><span>2 tướng 4 vàng ngẫu nhiên + <span class="effect-stat effect-stat--gold">1 vàng</span> + 1 trang bị thành phần</span></li>
+                <li><strong>25%</strong><span>1 trang bị hoàn chỉnh + <span class="effect-stat effect-stat--gold">10 vàng</span> + Búa Rèn</span></li>
+                <li><strong>25%</strong><span>Ấn True Damage + <span class="effect-stat effect-stat--gold">2 vàng</span> + 1 trang bị thành phần</span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="400">
+            <h4>400 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>20%</strong><span>4 trang bị thành phần khác nhau + <span class="effect-stat effect-stat--gold">8 vàng</span></span></li>
+                <li><strong>20%</strong><span>2 tướng 4 vàng ngẫu nhiên + Hộp Trang Bị May Mắn + 1 trang bị hoàn chỉnh ngẫu nhiên</span></li>
+                <li><strong>20%</strong><span>Xẻng Vàng + Chảo Vàng + <span class="effect-stat effect-stat--gold">15 vàng</span></span></li>
+                <li><strong>20%</strong><span>Ấn True Damage + 2 trang bị thành phần khác nhau + 2 tướng 5 vàng khác nhau</span></li>
+                <li><strong>20%</strong><span>Đe Tạo Tác + 1 trang bị hoàn chỉnh + <span class="effect-stat effect-stat--gold">4 vàng</span></span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="500">
+            <h4>500 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>25%</strong><span><span class="effect-stat effect-stat--gold">45 vàng</span> + Hộp Trang Bị May Mắn Ánh Sáng</span></li>
+                <li><strong>25%</strong><span>Vương Miện Chiến Thuật + <span class="effect-stat effect-stat--gold">10 vàng</span> + Hộp Trang Bị May Mắn Ánh Sáng</span></li>
+                <li><strong>25%</strong><span>2 tướng 5 vàng ngẫu nhiên + Hộp Trang Bị May Mắn Ánh Sáng + 1 trang bị Ánh Sáng + Búa Rèn</span></li>
+                <li><strong>25%</strong><span>2 Đe Trang Bị Hoàn Chỉnh + <span class="effect-stat effect-stat--gold">8 vàng</span> + Hộp Trang Bị May Mắn Ánh Sáng</span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="600">
+            <h4>600 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>25%</strong><span>Vương Miện Chiến Thuật + <span class="effect-stat effect-stat--gold">25 vàng</span> + Hộp Trang Bị May Mắn + Hộp Trang Bị May Mắn Ánh Sáng + Dụng Cụ Tháo Trang Bị</span></li>
+                <li><strong>25%</strong><span>1 tướng 5 vàng 2 sao ngẫu nhiên + <span class="effect-stat effect-stat--gold">10 vàng</span> + Hộp Trang Bị May Mắn Ánh Sáng + 3 trang bị hoàn chỉnh khác nhau + Dụng Cụ Tháo Trang Bị</span></li>
+                <li><strong>25%</strong><span>Bàn Tay Công Lý + Móng Vuốt Sterak Ánh Sáng + <span class="effect-stat effect-stat--gold">20 vàng</span> + Yasuo + Yone + Áo Choàng Thủy Ngân + 2 Dụng Cụ Tháo Trang Bị</span></li>
+                <li><strong>25%</strong><span><span class="effect-stat effect-stat--gold">30 vàng</span> + 2 Đe Trang Bị Hoàn Chỉnh + Akali True Damage + Vô Cực Kiếm Ánh Sáng + Dụng Cụ Tháo Trang Bị</span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="800">
+            <h4>800 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>33,33%</strong><span>Nunu &amp; Willump + Găng Tay Nhỏ (Mittens) + Bùa Thăng Hoa + 2 Vương Miện Chiến Thuật + 2 Hộp Trang Bị May Mắn Ánh Sáng + <span class="effect-stat effect-stat--gold">50 vàng</span></span></li>
+                <li><strong>33,33%</strong><span>5 trang bị Ánh Sáng khác nhau + Dụng Cụ Tháo Trang Bị Vàng + 5 Dụng Cụ Tháo Trang Bị + <span class="effect-stat effect-stat--gold">30 vàng</span> + 1 tướng 5 vàng 2 sao ngẫu nhiên</span></li>
+                <li><strong>33,33%</strong><span>Vi + Vô Cực Kiếm Ánh Sáng + Bàn Tay Công Lý Ánh Sáng + Áo Choàng Bóng Tối Ánh Sáng + Akali True Damage + <span class="effect-stat effect-stat--gold">45 vàng</span> + Vương Miện Chiến Thuật</span></li>
+            </ul>
+          </article>
+          <article class="cashout-tier" data-bling="1000">
+            <h4>1.000 <span>Hào Nhoáng</span></h4>
+            <ul role="list">
+                <li><strong>50%</strong><span><span class="effect-stat effect-stat--gold">100 vàng</span> + 8 Máy Sao Chép Tướng + 3 trang bị Ánh Sáng khác nhau + bộ trang bị Chiến Thuật</span></li>
+                <li><strong>50%</strong><span>1 tướng 5 vàng 3 sao ngẫu nhiên + bộ trang bị Chiến Thuật + Bùa Xanh Ánh Sáng</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="cashout-note">Đối chiếu <a href="https://tftflow.com/tables/set19/true-damage">bảng quà PBE 19.1e của TFT Flow</a> và <a href="https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/">tổng quan Mùa 19 của Riot</a>.</p>
+      </section>
       <section id="economy-units" aria-labelledby="economy-heading" hidden>
         <h3 id="economy-heading">Tướng tạo vàng hoặc XP</h3>
         <ul class="economy-grid" role="list"></ul>
@@ -593,7 +757,7 @@
               <td class="effects" role="cell">
               <ul class="effect-list" role="list">
                 <li>Mặt A · Thắng nhận Hào Nhoáng, tăng sát thương chuẩn</li>
-                <li>Mặt B · Tích Hào Nhoáng khi thua, mất nửa khi thắng</li>
+                <li>Mặt B · Tích Hào Nhoáng khi thua, mất 20% khi thắng</li>
                 <li><strong class="effect-milestone">Mốc 5 (Mặt B)</strong> · <span class="effect-stat effect-stat--heal">Hồi Máu người chơi</span> và cho XP</li>
                 <li>Đổi thưởng mỗi 4 vòng</li>
               </ul>
@@ -1605,6 +1769,7 @@
     const traitFrame = table.closest(".table-frame");
     const overview = table.closest("main");
     const economyUnits = document.querySelector("#economy-units");
+    const cashout = document.querySelector("#true-damage-cashout");
     const filters = [...document.querySelectorAll("[data-filter]")];
     const normalize = text => text.toLowerCase().normalize("NFD")
       .replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "");
@@ -1622,6 +1787,17 @@
 
     function update() {
       hideDetails();
+      const isCashout = active === "true-damage";
+      cashout.hidden = !isCashout;
+      search.closest(".search").hidden = isCashout;
+      if (isCashout) {
+        table.hidden = true;
+        traitFrame.hidden = true;
+        economyUnits.hidden = true;
+        empty.hidden = true;
+        status.textContent = "True Damage · 12 mốc nổ Hào Nhoáng";
+        return;
+      }
       const query = normalize(search.value);
       const isEconomy = active === "economy";
       table.classList.toggle("economy-view", isEconomy);
