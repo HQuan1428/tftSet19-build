@@ -127,6 +127,73 @@
     .cost-4 { --cost-color: #edadef; }
     .cost-5 { --cost-color: #ffdb89; }
     .cost-7 { --cost-color: #ffc1bb; }
+    .unit-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: 1px 0;
+      border: 0;
+      border-radius: 7px;
+      color: inherit;
+      background: transparent;
+      line-height: inherit;
+      overflow-wrap: inherit;
+      cursor: pointer;
+    }
+    .unit-trigger:focus-visible { outline-offset: 1px; }
+    .unit-trigger:hover .portrait img,
+    .unit-trigger[aria-expanded="true"] .portrait img { box-shadow: 0 0 0 2px var(--cost-color); }
+    .unit-details {
+      position: fixed;
+      z-index: 3;
+      width: min(352px, calc(100vw - 24px));
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 14px;
+      border: 1px solid #5e4b6c;
+      border-radius: 12px;
+      background: #211a2c;
+      color: var(--text);
+      box-shadow: 0 10px 34px #08060dd9;
+      font-size: .88rem;
+      overflow-wrap: anywhere;
+    }
+    .unit-details p { margin: 0; }
+    .unit-detail-head { display: flex; align-items: center; gap: 10px; }
+    .unit-detail-photo img {
+      display: block;
+      width: 44px;
+      height: 44px;
+      border: 1px solid #625170;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .unit-detail-head strong { display: block; font-size: 1.06rem; line-height: 1.15; }
+    .unit-detail-price { display: block; margin-top: 3px; color: var(--gold); font-size: .79rem; }
+    .unit-traits { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; padding: 0; margin: 10px 0 0; }
+    .unit-traits li {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 6px;
+      border: 1px solid #57465f;
+      border-radius: 6px;
+      background: #2a2235;
+      color: #efe4f5;
+      font-size: .75rem;
+    }
+    .unit-traits img { width: 14px; height: 14px; object-fit: contain; }
+    .unit-ability { margin-top: 11px; padding-top: 9px; border-top: 1px solid #54435c; }
+    .unit-ability-title { display: block; margin-bottom: 3px; color: var(--accent); }
+    .unit-unlock {
+      margin-top: 10px;
+      padding: 8px 9px;
+      border-left: 2px solid #dfa667;
+      border-radius: 5px;
+      background: #392a28;
+    }
+    .unit-unlock strong { display: block; margin-bottom: 2px; color: var(--gold); }
     .empty { margin: 0; padding: 28px 16px; text-align: center; color: var(--muted); }
     footer { margin-block: 20px 36px; font-size: .83rem; color: var(--muted); }
     footer p { margin: 6px 0; }
@@ -182,6 +249,7 @@
       <div class="section-head">
         <h2 id="heading">Bảng tộc/hệ</h2>
         <p class="status" id="status" role="status">47 tộc/hệ · 94 tướng</p>
+        <p class="status">Rê chuột hoặc chạm vào chân dung để xem chi tiết.</p>
       </div>
       <div class="toolbar">
         <label class="search" for="search">Tìm theo tộc/hệ hoặc tướng
@@ -872,15 +940,130 @@
         <p id="empty" class="empty" hidden>Không tìm thấy tộc/hệ phù hợp.</p>
       </div>
     </main>
+    <aside class="unit-details" id="unit-details" role="tooltip" hidden>
+      <div class="unit-detail-head">
+        <span class="unit-detail-photo" data-detail-photo></span>
+        <div><strong data-detail-name></strong><span class="unit-detail-price" data-detail-price></span></div>
+      </div>
+      <ul class="unit-traits" data-detail-traits aria-label="Tộc/hệ của tướng"></ul>
+      <div class="unit-ability">
+        <strong class="unit-ability-title" data-detail-ability-name></strong>
+        <p data-detail-ability></p>
+      </div>
+      <div class="unit-unlock" data-detail-unlock hidden>
+        <strong>Điều kiện mở khóa</strong>
+        <p data-detail-unlock-text></p>
+      </div>
+    </aside>
     <footer>
       <p>Dữ liệu thử nghiệm có thể thay đổi khi ra mắt chính thức. Số trên chân dung là giá vàng. SMCK là Sức Mạnh Công Kích, SMPT là Sức Mạnh Phép Thuật.</p>
       <p>Ảnh và dữ liệu trò chơi thuộc Riot Games. Nguồn
         <a href="https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/">Tổng quan của Riot</a>
         <a href="https://community.vnggames.com/news/tft/cam-nang-dtcl-m-a-19-tong-hop-toan-bo-toc-he-m-a-19-nhac-hoi-muon-mau.html">Cẩm nang PBE của VNG</a>
         <a href="https://tftraits.com/vi-vn/set19/traits/">Dữ liệu PBE và ảnh TFTraits</a>
+        <a href="https://tftanalytics.com/vi/set-19/champions">Chiêu thức PBE</a>
+        <a href="https://tft.tools/info/units">Điều kiện tướng PBE</a>
       </p>
     </footer>
   </div>
+  <script type="application/json" id="unit-data">
+  {
+    "elise": {"name": "Elise", "cost": 1, "ability": "Kén Nhện", "summary": "Lần đầu tung chiêu, Elise hóa nhện và tăng Máu. Cô bắn tơ về phía kẻ địch gây nhiều sát thương nhất, gây sát thương phép và làm choáng kẻ đầu tiên trúng tơ. Những lần sau hồi Máu trước khi bắn."},
+    "gnar": {"name": "Gnar", "cost": 1, "ability": "Rock Căng Cực", "summary": "Mỗi đòn đánh thứ ba ném đá gây sát thương vật lý và tăng Tốc Độ Đánh cho Gnar."},
+    "katarina": {"name": "Katarina", "cost": 1, "ability": "Bản Sonata Lưỡi Kiếm", "summary": "Xoay chém các mục tiêu liền kề rồi dồn thêm sát thương phép vào mục tiêu chính. Kẻ địch trúng chiêu bị Mê Hoặc."},
+    "kayn": {"name": "Kayn", "cost": 1, "ability": "Bóng Đêm Huyền Bí", "summary": "Lướt và chém kẻ địch trên đường thẳng, gây sát thương vật lý. Khi được chọn làm Bias Heartsteel, Kayn hóa Sát Thủ Bóng Tối lúc còn 70% Máu, tạm thời không thể bị chọn làm mục tiêu rồi gây thêm sát thương phép."},
+    "kennen": {"name": "Kennen", "cost": 1, "ability": "Điện Giật", "summary": "Giảm sát thương từ mọi nguồn. Mỗi giây, Kennen giật điện các kẻ địch cạnh mình, gây sát thương phép."},
+    "kobuko": {"name": "Kobuko", "cost": 1, "ability": "Khuấy Động Nào!", "summary": "Kobuko mạnh nhất có thêm Máu theo lượng Phấn Khích Hyperpop. Khi tung chiêu, Kobuko hồi Máu mỗi giây trong một khoảng thời gian.", "unlock": "Dùng Ziggs 2 sao cầm 1 trang bị."},
+    "lillia": {"name": "Lillia", "cost": 1, "ability": "Chúng Tôi Yêu K/DA", "summary": "Tự hồi Máu rồi tấn công mục tiêu, gây sát thương phép và làm Suy Yếu các kẻ địch trong vùng nhỏ quanh điểm đánh."},
+    "neeko": {"name": "Neeko", "cost": 1, "ability": "Fan Club K/DA", "summary": "Tung ba luồng hoa giấy gây sát thương phép vào mục tiêu. Nếu kết liễu, Neeko tích thêm Sức Mạnh Phép Thuật vĩnh viễn."},
+    "olaf": {"name": "Olaf", "cost": 1, "ability": "Ragnarok 'n' Roll", "summary": "Hồi Máu khi đánh thường. Khi đáng lẽ bị hạ gục, Olaf hồi đầy Máu và tăng mạnh Tốc Độ Đánh, rồi mất dần Máu tối đa mỗi giây."},
+    "sett": {"name": "Sett", "cost": 1, "ability": "Live My Life", "summary": "Nhận nhiều Máu tối đa hơn từ mọi nguồn. Khi tung chiêu, Sett tự hồi Máu và đánh mục tiêu hai lần theo Máu tối đa. Nâng cấp Heartsteel cho hồi Máu định kỳ, mạnh hơn khi thấp Máu."},
+    "taric": {"name": "Taric", "cost": 1, "ability": "Âm Dội Dịu Êm", "summary": "Trong vài giây, tạo lá chắn cho bản thân và một đồng minh bị thương ở gần."},
+    "varus": {"name": "Varus", "cost": 1, "ability": "Một Ngàn Mũi Tên", "summary": "Bắn loạt tên gây sát thương vật lý lên mục tiêu và một phần lên kẻ địch kế bên. Kẻ trúng chiêu bị giảm Tốc Độ Đánh."},
+    "yunara": {"name": "Yunara", "cost": 1, "ability": "Kết Linh Thiếu Nữ", "summary": "Sau khi tung chiêu, các đòn đánh phóng thêm một quả cầu gây sát thương vật lý đến hết giao tranh."},
+    "ziggs": {"name": "Ziggs", "cost": 1, "ability": "GlitterBOM3S", "summary": "Đòn đánh gây thêm sát thương phép. Khi tung chiêu, Ziggs ném bom gây sát thương phép lên mục tiêu và những kẻ đứng cạnh."},
+    "zoe": {"name": "Zoe", "cost": 1, "ability": "Nghịch Bóng", "summary": "Ném bóng nảy về phía kẻ địch xa nhất, gây sát thương phép cho kẻ đầu tiên trúng phải. Nếu hạ gục, bóng tiếp tục nảy và mang sát thương dư sang mục tiêu tiếp theo."},
+    "annie": {"name": "Annie", "cost": 2, "ability": "Chúng Tôi LÀ NGƯỜI Châm Ngòi", "summary": "Tạo lá chắn cho bản thân rồi phun lửa hình nón, gây sát thương phép, Thiêu Đốt và Vết Thương Sâu."},
+    "ashe": {"name": "Ashe", "cost": 2, "ability": "Feelin' Shot Shot Shot", "summary": "Tăng Tốc Độ Đánh cho sáu đòn tiếp theo. Mỗi đòn bắn ba mũi tên gây sát thương vật lý.", "unlock": "Trang bị 2 món cho cùng một tướng Beach Pop."},
+    "camille": {"name": "Camille", "cost": 2, "ability": "Bắn Móc Xuyên Tim", "summary": "Khi mục tiêu bị hạ, bắn móc sang kẻ tiếp theo và gây sát thương vật lý. Chiêu chủ động là một cú đá quét hình nón."},
+    "ezreal": {"name": "Ezreal", "cost": 2, "ability": "Cắn Răng Chịu Đựng", "summary": "Bắn một phát đánh dấu rồi bắn tiếp để gây nổ, tạo sát thương vật lý lan ra quanh mục tiêu. Nâng cấp Heartsteel tăng sát thương vụ nổ và mở rộng vùng nổ ở mỗi lần tung thứ ba."},
+    "gragas": {"name": "Gragas", "cost": 2, "ability": "Hội Hâm Mộ Đi Quẩy", "summary": "Trong thời gian ngắn, hồi Máu liên tục và thêm sát thương phép vào đòn đánh. Hai hiệu ứng mạnh lên theo số đồng minh K/DA 3 sao."},
+    "illaoi": {"name": "Illaoi", "cost": 2, "ability": "Tiền Bản Quyền Bom Tấn", "summary": "Hồi Máu cho bản thân và đánh một đường gây sát thương phép. Tung chiêu trong giao tranh người chơi tích Danh Vọng theo số vàng đang giữ. Đạt Đĩa Bạch Kim giúp Illaoi tăng Chống Chịu và tạo vàng khi tung chiêu."},
+    "jax": {"name": "Jax", "cost": 2, "ability": "Nghiền Nát Tức Thì", "summary": "Nện mục tiêu, gây sát thương phép, hồi Máu theo sát thương gây ra và tích Tốc Độ Đánh đến hết giao tranh. Nâng cấp EDM bắn thêm tia gây sát thương phép."},
+    "karthus": {"name": "Karthus", "cost": 2, "ability": "Khúc Cầu Hồn", "summary": "Sau một nhịp chờ, gây sát thương phép lớn lên mục tiêu. Nếu hạ gục, Karthus tự thi triển lại với hiệu lực giảm."},
+    "lucian": {"name": "Lucian", "cost": 2, "ability": "Truy Cùng Diệt Tận", "summary": "Lướt sang một ô gần đó rồi bắn mục tiêu hai phát, mỗi phát gây sát thương vật lý."},
+    "lulu": {"name": "Lulu", "cost": 2, "ability": "Cô Nàng Phấn Khích", "summary": "Luân phiên hai phép hỗ trợ: tăng Tốc Độ Đánh và sát thương phép trên đòn đánh, hoặc tăng Máu cho một đồng minh và khiến kẻ địch đứng cạnh họ chịu sát thương phép.", "unlock": "Khi Hyperpop đang kích hoạt, để các tướng Hyperpop tung chiêu tổng cộng 10 lần."},
+    "lux": {"name": "Lux", "cost": 2, "ability": "Tia Lux Lux!", "summary": "Bắn tia qua lăng kính để tách sát thương phép sang mục tiêu và một kẻ địch gần đó. Hạ gục bằng chiêu giúp Lux hoàn Năng Lượng."},
+    "nasus": {"name": "Nasus", "cost": 2, "ability": "Hộ Thần Nghệ Thuật", "summary": "Tạo vùng hồi Máu cho mình và đồng minh, gây sát thương phép lên địch bên trong. Kẻ địch có Máu tối đa thấp hơn Nasus bị Mê Hoặc."},
+    "qiyana": {"name": "Qiyana", "cost": 2, "ability": "Danh Sách Nhạc Ngẫu Nhiên", "summary": "Lướt và chém một đường, gây sát thương vật lý. Màu vòng luân phiên cho thêm sát thương, hồi Máu, hoàn Năng Lượng hoặc cho vàng kèm một hiệu ứng khác."},
+    "renata-glasc": {"name": "Renata Glasc", "cost": 2, "ability": "Biện Pháp Thù Địch", "summary": "Gieo Độc Tố gây sát thương phép theo thời gian, lan một phần sang kẻ địch gần mục tiêu. Độc Tố khiến địch bị Mê Hoặc lâu hơn nếu cấp sao của chúng thấp hơn Renata."},
+    "renekton": {"name": "Renekton", "cost": 2, "ability": "Rock Cá Sấu", "summary": "Hóa lớn và tăng Máu tối đa đến hết giao tranh. Sau đó xoay chém, gây sát thương vật lý lên kẻ địch liền kề."},
+    "samira": {"name": "Samira", "cost": 2, "ability": "Bullets N' Roses", "summary": "Đòn chí mạng khiến kẻ địch bị Mê Hoặc. Khi tung chiêu, Samira nã liên tiếp mười viên đạn vào mục tiêu.", "unlock": "Cho 2 trang bị lên một tướng Cổ Điển, Ngoại Đạo hoặc Trickshot."},
+    "seraphine": {"name": "Seraphine", "cost": 2, "ability": "Livestream Nổi Bật", "summary": "Tung một luồng nốt nhạc gây sát thương phép lên mục tiêu. Dạng Tân Binh bắn thêm vào kẻ địch lân cận, còn dạng Siêu Sao đánh cả đội địch.", "unlock": "Làm mới cửa hàng 4 lần trước vòng đi chợ Giai Đoạn 2."},
+    "tristana": {"name": "Tristana", "cost": 2, "ability": "Kẻ Lắc Lư", "summary": "Ném bom vào ba kẻ địch gần đó rồi kích nổ gây sát thương vật lý. Vụ nổ cuối mạnh hơn các vụ trước.", "unlock": "Có 5 điểm hạ gục khi Hyperpop đang kích hoạt."},
+    "amumu": {"name": "Amumu", "cost": 3, "ability": "Buồn Bã Cô Đơn", "summary": "Tự hồi Máu rồi quăng băng vào các kẻ địch gần nhất, gây sát thương phép và làm choáng."},
+    "bard": {"name": "Bard", "cost": 3, "ability": "Rung Chuông Cùng Tôi Nào", "summary": "Được trang bị Sừng Du Hành để tích kinh nghiệm và thưởng Đi Trước 2 Bước. Khi tung chiêu, Bard gửi một làn sóng Meep gây sát thương phép, yếu dần sau mỗi kẻ địch nó đi qua."},
+    "braum": {"name": "Braum", "cost": 3, "ability": "Cú Nện Dồn Nhịp", "summary": "Tạo lá chắn rồi nện đất, gây sát thương phép và làm choáng các kẻ địch liền kề."},
+    "briar": {"name": "Briar", "cost": 3, "ability": "Cắn Miếng Nào", "summary": "Tự hồi Máu và lao đến kẻ địch ở xa trong tầm, gây sát thương vật lý quanh mục tiêu. Sau đó Briar tăng Tốc Độ Đánh và thay ba đòn đánh bằng cú cắn mạnh."},
+    "draven": {"name": "Draven", "cost": 3, "ability": "You Spin Me Round (Like An Axe)", "summary": "Ném đĩa vào mục tiêu để gây sát thương vật lý. Đĩa để lại vòng xoáy, chia sát thương theo thời gian cho địch đứng gần."},
+    "ekko": {"name": "Ekko", "cost": 3, "ability": "Quay Ngược Thời Gian", "summary": "Hoàn lại một phần sát thương nhận vào theo thời gian. Khi tung chiêu, Ekko hồi ngay phần còn lại, tự hồi thêm Máu và đánh mục tiêu gây sát thương phép."},
+    "evelynn": {"name": "Evelynn", "cost": 3, "ability": "Hung Ác", "summary": "Đầu trận dịch ra sau mục tiêu và ẩn mình, tránh bị đánh thường nhắm tới khi còn đủ đồng minh. Khi tung chiêu, Evelynn chém hình bán nguyệt và bỏ qua một phần Kháng Phép.", "unlock": "Ra sân 3 tướng khác nhau thuộc K/DA hoặc Ngoại Đạo."},
+    "galio": {"name": "Galio", "cost": 3, "ability": "Hô Phong Hoán Vũ", "summary": "Nhận lá chắn rồi gây sát thương phép và làm choáng kẻ địch đã gây nhiều sát thương nhất trong giao tranh."},
+    "ksante": {"name": "K'Sante", "cost": 3, "ability": "Đến Rồi Đây!", "summary": "Nhận lá chắn, lao tới đẩy và làm choáng kẻ địch trên đường rồi nện mục tiêu và khiêu khích địch gần đó. Nâng cấp Heartsteel tăng phòng thủ và sát thương đòn đánh."},
+    "kaisa": {"name": "Kai'Sa", "cost": 3, "ability": "Mưa Đạn", "summary": "Cứ ba đòn đánh lại phóng một loạt tên lửa vật lý. Mỗi lần tung chiêu cộng thêm Tốc Độ Đánh đến hết giao tranh."},
+    "malzahar": {"name": "Malzahar", "cost": 3, "ability": "Tạp Âm Cấm Kỵ", "summary": "Dồn tia năng lượng vào mục tiêu rồi tạo các nhịp nổ gây sát thương phép và giảm Kháng Phép của kẻ địch ở gần."},
+    "senna": {"name": "Senna", "cost": 3, "ability": "Âm Dội Hủy Diệt", "summary": "Bắn và đánh dấu mục tiêu. Phát tiếp theo kích nổ dấu để gây sát thương lớn hơn. Kích nổ hoặc hạ mục tiêu có dấu giúp Senna tăng Khuếch Đại Sát Thương đến hết giao tranh."},
+    "swain": {"name": "Swain", "cost": 3, "ability": "Luận Án Của Ác Quỷ", "summary": "Hóa quỷ, tăng Máu tối đa và đốt kẻ địch cạnh bên bằng sát thương phép. Các lần tung chiêu sau vừa hồi Máu vừa tăng sát thương của vùng đốt."},
+    "syndra": {"name": "Syndra", "cost": 3, "ability": "Giao Bóng", "summary": "Đập bóng gây sát thương phép lên mục tiêu, rồi bóng nảy vào một kẻ địch ở phía sau, ưu tiên kẻ mang ít trang bị."},
+    "tibbers": {"name": "Tibbers", "cost": 3, "ability": "Bạn Thân Của Phái Đẹp", "summary": "Tạo lá chắn và làm mới Tốc Độ Đánh khi đang cuồng nộ. Tibbers nổi điên, tăng Máu và sức đánh khi thấp Máu hoặc khi Annie mạnh nhất bị hạ.", "unlock": "Đưa Annie 2 sao lên sân với 1 trang bị."},
+    "viego": {"name": "Viego", "cost": 3, "ability": "Tách Biệt", "summary": "Triệu hồi một loạt kiếm quanh mục tiêu, sau đó đâm gây sát thương vật lý theo số kiếm. Tích đủ lượt tham gia hạ gục giúp Viego tăng vĩnh viễn số kiếm."},
+    "ahri": {"name": "Ahri", "cost": 4, "ability": "Thiêu Rụi Tất Cả", "summary": "Tích lửa hồ ly qua mỗi lần thi triển rồi phóng vào mục tiêu. Khi tích đầy, Ahri di chuyển nhanh hơn và bắn thêm trái tim, chia lửa hồ ly cho kẻ địch quanh mục tiêu."},
+    "alistar": {"name": "Alistar", "cost": 4, "ability": "Bò Xanh Khóc Trong Mưa", "summary": "Hồi Máu dựa vào lượng Máu đã mất rồi nện xuống mục tiêu, gây sát thương phép và hất tung các kẻ địch xung quanh.", "unlock": "Ở cấp 7 trở lên, cho một tướng vai trò Thuật Sư hoặc Xạ Thủ cầm Giáp Lưới."},
+    "alune": {"name": "Alune", "cost": 4, "ability": "Tiêu Điểm", "summary": "Rọi đèn gây sát thương phép lên mục tiêu và chia thêm sát thương cho kẻ địch gần đó. Nếu mục tiêu bị hạ, sát thương dư lan sang địch. Nâng cấp Heartsteel bắn thêm các tia năng lượng.", "unlock": "Ở cấp 7 trở lên, ra sân 4 tướng khác nhau thuộc Heartsteel hoặc Phi Thường."},
+    "aurora": {"name": "Aurora", "cost": 4, "ability": "Hai Thế Giới Cách Biệt", "summary": "Thoắt ra xa, phóng một luồng năng lượng theo đường có lợi nhất rồi trở về. Hai kẻ địch nhiều Máu nhất trúng luồng chịu sát thương phép mạnh hơn."},
+    "garen": {"name": "Garen", "cost": 4, "ability": "Thanh Kiếm Chân Lý", "summary": "Tự hồi Máu rồi chém ra sóng gây sát thương vật lý. Kẻ địch trên đường đi chịu Suy Yếu và gây ít sát thương hơn."},
+    "graves": {"name": "Graves", "cost": 4, "ability": "Tay Trái Tự Do", "summary": "Tăng Tốc Độ Đánh, lướt tới và đổi hai đòn kế thành loạt đạn hình nón. Mỗi lần hạ gục giúp kéo dài thêm một đòn cường hóa."},
+    "jhin": {"name": "Jhin", "cost": 4, "ability": "Tứ Tấu Đàn Dây", "summary": "Đổi Tốc Độ Đánh cộng thêm thành SMCK. Các đòn đánh gọi đàn vĩ cầm và Mê Hoặc địch, với phát thứ tư cường hóa. Sau đủ chu kỳ, Jhin bắn xuyên với tầm vô hạn."},
+    "jinx": {"name": "Jinx", "cost": 4, "ability": "Boom Boom POW POW", "summary": "Bắn dồn dập tên lửa vật lý vào các kẻ địch ở gần. Tốc Độ Đánh cộng thêm làm tăng số tên lửa.", "unlock": "Ở cấp 7 trở lên, cho một tướng Ionic Spark hoặc Hitmaker cầm 3 trang bị."},
+    "kayle": {"name": "Kayle", "cost": 4, "ability": "Bậc Thang Tới Địa Ngục", "summary": "Đòn đánh gây thêm sát thương phép. Khi tung chiêu, Kayle tạm tăng tốc và có tầm đánh vô hạn để tích kiếm, rồi trút lượng kiếm đã tích xuống vùng quanh mục tiêu.", "unlock": "Ở cấp 7 trở lên, ra sân 4 tướng khác nhau thuộc Pentakill hoặc Tốc Kích."},
+    "leona": {"name": "Leona", "cost": 4, "ability": "Màn Trình Diễn Ánh Sáng Đồng Bộ", "summary": "Tạo lá chắn rồi gọi các tia sáng xuống địch xung quanh. Mỗi tia gây sát thương phép và giảm Kháng Phép khi trúng địch."},
+    "locke": {"name": "Locke", "cost": 4, "ability": "Truy Đuổi Tội Lỗi (Bài Hát Đinh Hồn)", "summary": "Đòn đánh gây thêm sát thương phép và dấu ấn khuếch đại sát thương Locke gây lên mục tiêu. Locke ném Đinh Hồn xuyên qua địch để đánh dấu, dịch chuyển đến mục tiêu xa và đánh thêm."},
+    "mel": {"name": "Mel", "cost": 4, "ability": "Chuỗi Blues", "summary": "Chia các tia phép cho ba kẻ địch gần nhất. Các tia tích Xanh Lam trên mục tiêu, khiến những lượt thi triển sau gây thêm sát thương."},
+    "wukong": {"name": "Ngộ Không", "cost": 4, "ability": "Thiên Biến Vạn Hóa", "summary": "Tự hồi Máu rồi phóng phân thân ra quanh mình. Phân thân gây sát thương vật lý, cướp Giáp và Kháng Phép của địch và đem chỉ số về cho Ngộ Không.", "unlock": "Để đồng đội gây 25.000 sát thương khi Xayah có mặt trên sân."},
+    "shyvana": {"name": "Shyvana", "cost": 4, "ability": "Long Lực", "summary": "Khi xuống ngưỡng Máu nhất định, hóa rồng để tăng Máu và Tốc Độ Đánh, đồng thời thêm sát thương phép lan vào mỗi đòn thứ ba. Kích hoạt tạo lá chắn."},
+    "thresh": {"name": "Thresh", "cost": 4, "ability": "Con Đường Tăm Tối (Điệp Khúc)", "summary": "Định kỳ Mê Hoặc kẻ địch xa nhất chưa bị hiệu ứng này. Khi tung chiêu, Thresh tự hồi Máu rồi hút một phần Máu tối đa của tối đa ba kẻ địch gần mình, đồng thời tăng Chống Chịu.", "unlock": "Tích tổng cộng 250 giây Mê Hoặc kẻ địch bằng Cổ Điển."},
+    "vayne": {"name": "Vayne", "cost": 4, "ability": "Thời Khắc Đen Tối Nhất", "summary": "Lộn và nhận Chống Chịu khi tung chiêu hoặc bị đánh, có hồi chiêu. Ba phát tiếp theo được cường hóa, gây sát thương vật lý và sát thương chuẩn theo Máu tối đa của mục tiêu.", "unlock": "Ở cấp 7 trở lên, đạt tổng 5 cấp sao từ các tướng khác nhau thuộc Rock hoặc Trickshot."},
+    "xayah": {"name": "Xayah", "cost": 4, "ability": "Lông Vũ Bay Như Lá Trong Gió", "summary": "Phóng loạt lông vũ vào mục tiêu. Mỗi lông vũ gây sát thương vật lý và bào Giáp."},
+    "yasuo": {"name": "Yasuo", "cost": 4, "ability": "Trăng Trối", "summary": "Lướt tới đâm xuyên một hàng địch. Mỗi lần tung thứ ba, Yasuo hất tung mục tiêu rồi quật xuống để gây sát thương vật lý lan quanh đó.", "unlock": "Ở cấp 7 trở lên, đạt tổng 6 cấp sao từ các tướng khác nhau thuộc True Damage hoặc Đồ Tể."},
+    "yone": {"name": "Yone", "cost": 4, "ability": "Hai Mặt", "summary": "Dùng chỉ số cao hơn giữa SMCK và SMPT. Chém liên hoàn mục tiêu và địch gần đó rồi kết thúc bằng một nhát mạnh vào mục tiêu chính. Nâng cấp Heartsteel thêm nhát chém và bỏ qua một phần Giáp."},
+    "yorick": {"name": "Yorick", "cost": 4, "ability": "Vũ Khúc Tử Thần", "summary": "Tự hồi Máu và tạo một vùng gây sát thương phép theo thời gian. Nốt cuối gây thêm sát thương và giảm Tốc Độ Đánh của địch còn đứng trong vùng."},
+    "yuumi": {"name": "Yuumi", "cost": 4, "ability": "Girl, Put Your Records On (Your Head)", "summary": "Ném đĩa lên mục tiêu để gây sát thương phép và giảm Kháng Phép theo thời gian. Bốn đĩa cùng một chỗ sẽ đổ, gây sát thương lan. Đĩa chuyển sang kẻ khác nếu mục tiêu bị hạ."},
+    "zac": {"name": "Zac", "cost": 4, "ability": "Đạn Đại Bác!", "summary": "Vận sức để hồi Máu và tăng Chống Chịu, rồi nhảy nện xuống gây sát thương phép và hất tung kẻ địch quanh điểm rơi.", "unlock": "Ở cấp 7 trở lên, ra sân 5 tướng khác nhau thuộc Beach Pop hoặc Dũng Sĩ."},
+    "aphelios": {"name": "Aphelios", "cost": 5, "ability": "BANG BANG BANGERS", "summary": "Tích Thăng Hoa Luân qua đòn đánh để tăng sát thương, đủ vòng thì được tầm đánh vô hạn. Khi tung chiêu, Aphelios bắn các tia vật lý tách nhánh và tăng Tốc Độ Đánh. Bias Heartsteel cho sẵn vòng đầu trận.", "unlock": "Dùng Alune hoặc Yone 2 sao."},
+    "dr-mundo": {"name": "Dr. Mundo", "cost": 5, "ability": "Làm Ăn Lớn", "summary": "Đủ Máu tối đa sẽ cường hóa Mundo, tăng Máu và thêm sát thương phép vào đòn đánh. Kích hoạt giúp Mundo hồi Máu theo thời gian và gây sát thương phép quanh mình."},
+    "gwen": {"name": "Gwen", "cost": 5, "ability": "Lấp Lánh Trong Đêm", "summary": "Đòn đánh gây sát thương phép lan hình nón. Gwen gọi kéo khổng lồ cắt ngang đấu trường, chia sát thương phép cho địch trúng phải. Trúng ít mục tiêu giúp hoàn Năng Lượng.", "unlock": "Tích 250 lần cổ vũ từ người hâm mộ Ionic Spark."},
+    "janna": {"name": "Janna", "cost": 5, "ability": "Thánh Ca Cuồng Phong Thiên Giới", "summary": "Phóng thiên long gây sát thương phép lên kẻ địch gần. Sau đủ lần tung chiêu, Janna tạo cuồng phong gây sát thương phép lên toàn bộ đội địch theo thời gian.", "unlock": "Kiếm 25 vàng lợi tức trong lúc Xayah có mặt trên sân."},
+    "kda-akali": {"name": "K/DA Akali", "cost": 5, "ability": "Sk8er Gurl", "summary": "Trượt ván qua một hàng địch để gây sát thương vật lý và phủ sơn. Địch dính sơn chịu thêm sát thương. Mỗi lần tung thứ ba, Akali đốt vệt sơn để gây sát thương lớn.", "unlock": "Đạt tổng 12 cấp sao từ các thành viên K/DA khác nhau khi chưa mở Akali True Damage."},
+    "lee-sin": {"name": "Lee Sin", "cost": 5, "ability": "Combo Thượng Giới Đại Náo Thiên Cung", "summary": "Nối Long Kích, Cuồng Phong Quyền và Thiên Quyền thành combo dài dần qua mỗi lần tung. Các đòn đánh lan, hất tung rồi đánh dấu mục tiêu. Cú đấm trúng dấu gây thêm sát thương chuẩn.", "unlock": "Gây 40 sát thương lên người chơi đối thủ trong lúc Xayah có mặt trên sân."},
+    "miss-fortune": {"name": "Miss Fortune", "cost": 5, "ability": "Phù Thủy Bi Lăn", "summary": "Bắn một viên bi gây sát thương vật lý rồi nảy liên tiếp giữa các kẻ địch. Sát thương giảm dần sau mỗi lần nảy, tới mức sàn."},
+    "mordekaiser": {"name": "Mordekaiser", "cost": 5, "ability": "Bàn Tay Diệt Vong", "summary": "Tạm tăng Chống Chịu rồi gọi móng vuốt kéo các kẻ địch gần. Sau đó tăng tầm đánh, Hút Máu Toàn Phần và thay đòn đánh bằng cú nện sát thương phép lan.", "unlock": "Đạt tổng 9 cấp sao từ các thành viên Pentakill khác nhau."},
+    "nidalee": {"name": "Nidalee", "cost": 5, "ability": "Tiệc Vồ Mồi/Vũ Điệu Đời Thường", "summary": "Dạng Báo vồ liên tiếp, mạnh dần sau mỗi cú. Dạng Người tự hồi Máu, phóng lao và gieo hoa phát nổ quanh mục tiêu."},
+    "nunu-and-willump": {"name": "Nunu & Willump", "cost": 5, "ability": "Đã đến giờ nhảy Disco!", "summary": "Có thêm Hồi Năng Lượng và lăn quả cầu disco gây sát thương phép cho địch trên đường đi. Mỗi lần tung chiêu, Nunu & Willump di chuyển nhanh hơn và quả cầu lớn hơn, gây thêm sát thương đến hết giao tranh."},
+    "pyke": {"name": "Pyke", "cost": 5, "ability": "Hành Quyết Tới Đây", "summary": "Tự lướt tới kẻ địch vừa xuống thấp Máu. Khi tung chiêu, Pyke gây sát thương vật lý hình chữ X và hành quyết mọi kẻ trúng chiêu dưới ngưỡng Máu.", "unlock": "Ở cấp 7 trở lên, có ít nhất 85 vàng khi kết thúc giao tranh."},
+    "rell": {"name": "Rell", "cost": 5, "ability": "Pháo Nhịp Điệu / Kim Mã Chiến", "summary": "Khi chưa cưỡi ngựa, tạo lá chắn và đặt loa phát sóng sát thương phép. Khi cưỡi ngựa, lao vào đám đông và gây sát thương phép lên mục tiêu ở tâm và địch xung quanh."},
+    "taliyah": {"name": "Taliyah", "cost": 5, "ability": "Lướt Sóng Khán Giả", "summary": "Ném nhiều tảng đá gây sát thương phép. Sau một số lần tung chiêu, Taliyah đổi chỗ và lướt qua hàng địch để gây sát thương theo Máu tối đa và hất tung.", "unlock": "Đặt một tướng của mỗi bậc giá vào vùng của nhạc cụ Beach Pop khi bắt đầu giao tranh."},
+    "teemo": {"name": "Teemo", "cost": 5, "ability": "Gây Sốt", "summary": "Đòn đánh gieo Lây Lan. Kẻ nhiễm bị hạ sẽ thành thây ma đi tìm địch chưa nhiễm và phát nổ. Chiêu chủ động ném nấm gây sát thương phép theo vùng và gieo Lây Lan.", "unlock": "Tích 900 Phấn Khích Hyperpop."},
+    "true-damage-akali": {"name": "True Damage Akali", "cost": 5, "ability": "Killin' Like Domino", "summary": "Chém liên tục, gây thêm sát thương lên tướng Đỡ Đòn. Trong lúc chém, Akali tăng Chống Chịu và tránh bị đòn đánh nhắm tới, rồi lướt qua mục tiêu để ném bom gây sát thương phép chia đều.", "unlock": "Kiếm 320 Hào Nhoáng True Damage khi chưa mở Akali K/DA."},
+    "twisted-fate": {"name": "Twisted Fate", "cost": 5, "ability": "Cortado Biến Số", "summary": "Đầu giao tranh, rút bài theo các tướng trong cửa hàng. Nếu đã làm mới cửa hàng, có thể nhận thưởng theo bộ bài. Khi tung chiêu, các đòn kế bắn bài gây sát thương phép lan."},
+    "vi": {"name": "Vi", "cost": 5, "ability": "Thả Beat Thôi Nào", "summary": "Tạo lá chắn cho mình và đồng minh gần đó rồi nện liên tục vào mục tiêu, gây sát thương vật lý lan. Nâng cấp EDM thêm một cú nện và hồi Máu theo sát thương kỹ năng."},
+    "vladimir": {"name": "Vladimir", "cost": 5, "ability": "Bóng Ma Nhà Hát", "summary": "Có Hút Máu Toàn Phần và Mê Hoặc kẻ địch đang chịu hiệu ứng bất lợi. Khi tung chiêu, gây sát thương phép và Mê Hoặc các mục tiêu gần. Định kỳ làm rơi đèn chùm gây sát thương toàn bàn.", "unlock": "Ở cấp 8 trở lên, chỉ đặt đúng một tướng ở hai hàng đầu."},
+    "zeri": {"name": "Zeri", "cost": 5, "ability": "Laser Xuyên Màn Đêm", "summary": "Lướt quanh bàn đấu rồi bắn một loạt laser vật lý qua mục tiêu. Tia có thể trúng kẻ địch trên đường và bỏ qua một phần Giáp."},
+    "baron-nashor": {"name": "Baron Nashor", "cost": 7, "ability": "Tập Hợp Dàn Giao Hưởng", "summary": "Gọi dàn nhạc và Sứ Giả Khe Nứt, hất tung toàn bộ đội địch và chia sát thương vật lý lẫn sát thương phép cho chúng. Các đơn vị được gọi tiếp tục đánh thường.", "unlock": "Thu đủ 5 nhạc cụ của dàn nhạc Baron và gây 60.000 sát thương bằng Malzahar mạnh nhất."},
+    "rakan": {"name": "Rakan", "cost": 7, "ability": "Bay Lượn Như Chim Công", "summary": "Lướt vào cụm địch và tung lông vũ gây sát thương phép chia đều. Rakan chính còn hất tung kẻ địch quanh điểm đáp.", "unlock": "Từ cấp 8, thắng 4 giao tranh liên tiếp hoặc thua 3 giao tranh liên tiếp."},
+    "smeech": {"name": "Smeech", "cost": 7, "ability": "Nổi Lên", "summary": "Đòn đánh tích Nhịp. Khi tung chiêu, nhận lá chắn và gây sát thương vật lý lan rồi đánh liên tục theo số Nhịp. Giải phóng đủ Nhịp sẽ cho Ấn của một tộc/hệ chưa kích hoạt.", "unlock": "Ở cấp 9 trở lên, kích hoạt đồng thời ít nhất 9 tộc/hệ thường."},
+    "sona": {"name": "Sona", "cost": 7, "ability": "feat. Sona", "summary": "Không thể bị cản phá. Khi tung chiêu, Sona phát sóng âm khắp sàn đấu, làm choáng và chia sát thương phép giữa kẻ địch, đồng thời chia lá chắn cho đồng minh.", "unlock": "Ở cấp 10, tích 20 lượt truyền cảm hứng cho tướng Collab trong giao tranh với người chơi."}
+  }
+  </script>
   <script>
     const search = document.querySelector("#search");
     const status = document.querySelector("#status");
@@ -901,6 +1084,7 @@
     let active = "all";
 
     function update() {
+      hideDetails();
       const query = normalize(search.value);
       let count = 0;
       for (const { row, group, names } of rows) {
@@ -926,6 +1110,167 @@
         update();
       });
     }
+
+    const details = document.querySelector("#unit-details");
+    const detailPhoto = details.querySelector("[data-detail-photo]");
+    const detailName = details.querySelector("[data-detail-name]");
+    const detailPrice = details.querySelector("[data-detail-price]");
+    const detailTraits = details.querySelector("[data-detail-traits]");
+    const detailAbilityName = details.querySelector("[data-detail-ability-name]");
+    const detailAbility = details.querySelector("[data-detail-ability]");
+    const detailUnlock = details.querySelector("[data-detail-unlock]");
+    const detailUnlockText = details.querySelector("[data-detail-unlock-text]");
+    const units = JSON.parse(document.querySelector("#unit-data").textContent);
+    const memberships = new Map();
+
+    for (const { row } of rows) {
+      const trait = row.querySelector(".trait");
+      const membership = {
+        name: trait.querySelector(".trait-name").textContent,
+        icon: trait.querySelector("img").getAttribute("src")
+      };
+      for (const item of row.querySelectorAll("[data-champion]")) {
+        const slug = item.dataset.champion;
+        if (!memberships.has(slug)) memberships.set(slug, []);
+        memberships.get(slug).push(membership);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "unit-trigger";
+        button.dataset.unit = slug;
+        button.setAttribute("aria-controls", "unit-details");
+        button.setAttribute("aria-expanded", "false");
+        button.append(...item.childNodes);
+        item.removeAttribute("title");
+        item.append(button);
+      }
+    }
+
+    let anchor = null;
+    let pinned = false;
+    let closeTimer;
+
+    function hideDetails() {
+      clearTimeout(closeTimer);
+      if (!anchor) return;
+      anchor.setAttribute("aria-expanded", "false");
+      anchor.removeAttribute("aria-describedby");
+      details.hidden = true;
+      detailPhoto.replaceChildren();
+      detailTraits.replaceChildren();
+      anchor = null;
+      pinned = false;
+    }
+
+    function positionDetails() {
+      if (!anchor) return;
+      const target = anchor.getBoundingClientRect();
+      const viewport = document.documentElement;
+      const margin = 12;
+      const gap = 7;
+      const width = details.offsetWidth;
+      const height = details.offsetHeight;
+      const left = target.left + (target.width - width) / 2;
+      const below = target.bottom + gap;
+      const above = target.top - gap - height;
+      const roomBelow = viewport.clientHeight - below;
+      const top = roomBelow >= height + margin || roomBelow >= target.top - gap ? below : above;
+      details.style.left = Math.max(margin, Math.min(left, viewport.clientWidth - width - margin)) + "px";
+      details.style.top = Math.max(margin, Math.min(top, viewport.clientHeight - height - margin)) + "px";
+    }
+
+    function showDetails(button) {
+      clearTimeout(closeTimer);
+      if (anchor === button) return;
+      hideDetails();
+      anchor = button;
+
+      const slug = button.dataset.unit;
+      const { name, cost, ability, summary, unlock } = units[slug];
+      const photo = button.querySelector("img").cloneNode();
+      detailPhoto.replaceChildren(photo);
+      detailName.textContent = name;
+      detailPrice.textContent = cost + " vàng";
+      for (const trait of memberships.get(slug)) {
+        const entry = document.createElement("li");
+        const icon = document.createElement("img");
+        icon.src = trait.icon;
+        icon.alt = "";
+        entry.append(icon, trait.name);
+        detailTraits.append(entry);
+      }
+      detailAbilityName.textContent = ability;
+      detailAbility.textContent = summary;
+      detailUnlock.hidden = !unlock;
+      detailUnlockText.textContent = unlock || "";
+      details.hidden = false;
+      details.scrollTop = 0;
+      positionDetails();
+      anchor.setAttribute("aria-expanded", "true");
+      anchor.setAttribute("aria-describedby", "unit-details");
+    }
+
+    function dismissAfterLeave() {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        if (!anchor || pinned || anchor.matches(":hover, :focus-visible") || details.matches(":hover")) return;
+        hideDetails();
+      }, 200);
+    }
+
+    table.addEventListener("pointerover", event => {
+      const button = event.target.closest("[data-unit]");
+      if (event.pointerType !== "touch" && !pinned && button && !button.contains(event.relatedTarget)) showDetails(button);
+    });
+
+    table.addEventListener("pointerout", event => {
+      if (anchor?.contains(event.target) && !anchor.contains(event.relatedTarget)) dismissAfterLeave();
+    });
+
+    details.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+    details.addEventListener("pointerleave", dismissAfterLeave);
+
+    table.addEventListener("focusin", event => {
+      if (event.target.matches("[data-unit]:focus-visible")) showDetails(event.target);
+    });
+
+    table.addEventListener("focusout", event => {
+      if (event.target === anchor && !pinned) dismissAfterLeave();
+    });
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest("[data-unit]");
+      if (button) {
+        if (pinned && anchor === button) {
+          hideDetails();
+        } else {
+          showDetails(button);
+          pinned = true;
+        }
+      } else if (!details.contains(event.target)) {
+        hideDetails();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && anchor) {
+        event.preventDefault();
+        hideDetails();
+      }
+    });
+
+    function trackDetails() {
+      if (!anchor) return;
+      const target = anchor.getBoundingClientRect();
+      if (target.bottom <= 0 || target.top >= document.documentElement.clientHeight) {
+        hideDetails();
+      } else {
+        positionDetails();
+      }
+    }
+
+    window.addEventListener("resize", trackDetails);
+    window.addEventListener("scroll", trackDetails, { passive: true });
   </script>
 </body>
 </html>
