@@ -243,7 +243,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
     }
-    .matrix-table { min-width: 1510px; }
+    .matrix-table { min-width: calc(128px + 106px * var(--matrix-columns)); }
     .matrix-table th, .matrix-table td {
       padding: 8px 5px;
       text-align: center;
@@ -623,7 +623,7 @@
       </div>
       <section id="trait-matrix" aria-labelledby="matrix-heading" hidden>
         <h3 id="matrix-heading">Ma trận tộc/hệ</h3>
-        <p id="matrix-help">Hàng là tộc, cột là hệ. Cuộn ngang để xem thêm hệ, chọn chân dung để xem chi tiết tướng.</p>
+        <p id="matrix-help">Hàng là tộc, cột là hệ. Cuộn ngang để xem thêm, các hệ độc nhất nằm sau hệ thường. Chọn chân dung để xem chi tiết tướng.</p>
         <div class="matrix-scroll" role="region" aria-labelledby="matrix-heading" tabindex="0">
           <table class="matrix-table" aria-labelledby="matrix-heading" aria-describedby="matrix-help"></table>
         </div>
@@ -1238,10 +1238,10 @@
                 <li class="champion" data-champion="vi" data-search="Vi" title="Vi · 5 vàng"><span class="portrait cost-5"><img src="data:image/webp;base64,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" alt="" width="39" height="39"><span class="price" aria-hidden="true">5</span></span>Vi<span class="visually-hidden">, 5 vàng</span></li>
               </ul></td>
             </tr>
-            <tr data-group="he" data-trait="manager" data-alias="manager" role="row">
+            <tr data-group="toc" data-trait="manager" data-alias="manager" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRoABAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSDQBAAABkGPbtmlbI3v4tpEpeum3UQHbKoEZ2batzLZt22Y6grP/XV8FiIgJ4L9a1Dz9m0ofNsfDtX/HWXN+UC7Wx+Cw2IuIpSO9DY+LPI59KRP4882blEmVSzVvUiag4zNFj580zvTWyD6f5QFP9Fke8MRzBCfqFOinOgX66axIE3XKKJNTRqmdIhiuEToQuUx4VmRurEGkc25luq0//6YkwEq9XBrg46OdAyr8Iu+yugBgneql0sAU9VHl1B7VBpG6qocT9VUvQyGwTi+VBvI4qtogMy+zcsGPwdD1ljqhNEPduiOzPPMzo96FB2YrcN30q5JA39sp2zMwM5ZWpl/1z0CHA4md8ECtwOLEiR7k2GiNamUG6lgqqG5pRbDySp0Kj1/DOF1eh99YeczjUvQdB6/HFfIfBVZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Quản Lý</span><span class="group-name">Hệ</span></div>
+                <div><span class="trait-name">Quản Lý</span><span class="group-name">Tộc</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="bronze" title="Mốc Đồng">2<span class="visually-hidden"> Đồng</span></span></span><span class="tier-step"><span class="tier-separator" aria-hidden="true">&gt;</span><span class="tier tier-range" data-rank="gold" title="Mốc Vàng · 3, 4"><span aria-hidden="true">3..4</span><span class="visually-hidden">Mốc Vàng · 3, 4</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1250,7 +1250,7 @@
                 <li><strong class="effect-milestone">Mốc 3</strong> · Thêm <span class="effect-stat effect-stat--mana">Năng Lượng</span></li>
                 <li><strong class="effect-milestone">Mốc 4</strong> · Cho <span class="effect-stat effect-stat--gold">vàng</span></li>
               </ul>
-              <p class="economy-note">Mốc 4 · Ô hào quang tạo <span class="effect-stat effect-stat--gold">vàng</span> khi hiệu ứng của ô kích hoạt. Cần thêm 1 điểm hệ ngoài 3 tướng Quản Lý.</p>
+              <p class="economy-note">Mốc 4 · Ô hào quang tạo <span class="effect-stat effect-stat--gold">vàng</span> khi hiệu ứng của ô kích hoạt. Cần thêm 1 điểm tộc ngoài 3 tướng Quản Lý.</p>
             </td>
               <td class="lineup" role="cell"><ul class="champions" aria-label="Tướng thuộc Quản Lý">
                 <li class="champion" data-champion="alune" data-search="Alune" title="Alune · 4 vàng"><span class="portrait cost-4"><img src="data:image/webp;base64,UklGRt4GAABXRUJQVlA4INIGAABwHACdASpEAEQAPm0qkUWkIqGXCu8gQAbEsgBUk32jzki3FslyDYee3D8wHm1+l/elt6UnzXxD6r/QcLBozGVPT3AUD14A80X/Rcit556mf+O/5fqhZ/Pp72DP1z34BP1ZaVT9Ij3RdFy52fgL/mIs+O6JMxhkv5pSS0UygGHux1ABhIKAOHgRMMq4fdpAU85rCJs2lBD805R33rDk/EPUV0A5BZgU6djR1PLuYuKXQXK22MjQ80iCvWgg3aRHt54cClNP+x88Bvqn2fZnd+ErZeGsFL3VpLpMeIi0Z6JSE3iG76REmy7nP1+egAD++eKvPgDsGLAmN4eIVzOOtWHSyjOEg7e4u04cCNsHdfJqB4tPbqfBVD06Av+loQElkf/uPTNx+Waj4fB+35CCQwayuVkCPFLUiytJ2pPD9xcYX+Idsvh37b7tHIQ2sgCJAHGh8CTNlUcIvCJHorbx02ck4YTWYoEYcSp16nce95xkfvdA1zmjSuC4l5J6YKTpluGodlk4cWy5nok06LNR/pZ9CE++Fb3X2YoIIh5q1RzAWj+ZwjMPcklBC/izmxpgCYRuYLjlhg61j5fiyguYo8FuUWDb91HupkO6GS/F8TVSQ17xqVyD6yUp2cp0OR9LUv28N46RowW9juHnzctZGFO4hi9M1Cuwd60e8JG3/QuteeZbilDvlp5giItDcKff8Whef1aIN8lrTxGK0XogU0MmsOGk+qUMwf0Vxo/TN3QQJZRZDLauwvx4QSnlPesH1prL1IOFNxzhtutjkZlL3tvYNf77twqBdETU5QPYh+Prlj+GaohGaWdtVNZRn1ZLPT98dFuSH3y99/ds7yzfLTPll1+U4Z9lSzk2old89LTZS49hQ8QE4C3hsoLU0lMpELlfzg0MtSEOF1RIT5m/NGof/lSlitrzMuiu03USuh/NslmkSGcRz9TzIVyaFbi9a9k+0zPvOxhLUdREX5pi5ujP/80sboatPlDXTtqWANjbADqcNGDqOJr+d6gIoG2qguSIRm81Dv7/IVOSih7mAPGW02sN6RPf1Ti28YM9w/vAICG/U4QcaE9l6KkoOv8PEKmrzO9ggRX/XVKG2g9LKu64/2R3a7+jEjeAdPhcjCP97IyL39r3p7ULsIbM7pIjaZPQ1/+VeeMsPLyYJmcNoYftAXaNSxv07I5l+NUPIn3D6TTk8itTPDjK7QU96xW3aR3xM0JCel0n0DPOo6ulzEGVbdExnZpFxy0LRp8hN4CnyTIENeM1K63d+AQeUJR0RlGp1np3egFYw/p//unwY9pjCTE034Vr7NQ3QXnH0kDsHHA/1yDXioo5X8DLTSJuWF6TauONqfMNoez/KyzockzUMS7evhLaE34PhhUCtRC13VILXqf+VGrdlWHR1uESi0/kY2vfNxaHyTlhlYSEfEp5iqwzlbk2oeLxySU+HnZH/WdEZ/zKFnqzqX7aszBouziYx887Herym9A4JaM+OSROeXJ9e1grT/Ibi19P0xPb/QHDFao1cnswVqF5e+SQDY+Z1stva4tAEqbOCt0b6gLjHtEY1ImStFv1rDBIgTry25dEwy8P6Qvg/PshLxOQeMC+53uZJg+dGPR9S94IorAPpapuNU4XSn/v7BbvYZB56St3ifK2hcJn5L45uJ7Y+XcQ8ud4khCa+abs6JUnd+EbPLlmwju0idCj8Ja6q0wV/4rUMn93pdBHw0vVuOp07+2VjzoDr4eUCdPV4cMrFSRX9jY6MwE4NeX4MrB27KELYOJHYv6SBBUouULmcWRhgRDRsv6LaC000uLgQiMJaysjQo8cxx+rEJPednj/ZK6zchzdx9d9K7Py/IWQGWI2PJPVpM13CLpPt9eDvX/Ef2x8i4Sv3h76iePOAFK+ViqtzZm07razH5iuGyyz9Q/EvcYMUS3fCzTOwN2+s5KC/kHDLhJNHssy44FJmstTc4PZZWcLeWSEd6wBN1JkZKUSNyTxUMsDD6oT2tO2EUaWm4YCaltogE1SijJJdgOsabjercPCHNDf7pv6ZJ/5FPhgLOr9ZQGwlBECj5l0crpqCK/rPtj+YjDxbw0KFp8I2vYf1ZMChPf7F6O8RRffxNrPTM4c8MP6s7owEJ3YYkUhJvjZH7uHjlU7iKOifOv2R8bh2BlPrMGT6KX3JXwmtZwkuW5ugWhFNp+KA7Tl8rvcc3D5ct8pHHUAbilFXpOcOA70qGxp4N8pz5TXpPVd62gKq8lCCXK4fRNrQidpJ0kIZ/QE+cc+//wLbyeDQqvBK+tfxLJ2w1nzQdDyRI/1i/gGSaj/Lcst4pfioTa4jzG/ZPAAAAA=" alt="" width="39" height="39"><span class="price" aria-hidden="true">4</span></span>Alune<span class="visually-hidden">, 4 vàng</span></li>
@@ -1370,7 +1370,7 @@
             <tr data-group="solo" data-trait="one-monster-band" data-alias="one monster band" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRqwBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSF8BAAABkGPbtmpFO8cuP3iDjBY4RP61CbhDSezu0gF3d03dXbGovB4Vubu9VXLf/VgDImICNL4ufgoflgyf6cV62wxXfxAEAUC/GSPmga3faLgzg2BaFKJKk/6JIYKoXHr6if4HK4dnM4SxcjgW4fQqQ1Knb/M7//vgRrZ6HgBUC+DZRAm309IDXHiWoyNuM6WU20RpultxdkpngME8nQdOqyI/3+mBFt1RwReGjCQfqnVrne66nNZWFmgPxyRpJ0fVxHGtc3mgRdxRHUNGkk+TbjFLx11QgjsqgGNGR6FaR2nQ95C7wELtXaJWICagVUv3qwG4miUp8y5Qrohuh/Uao9KX8DlL/5e/htcR7SWMXmNewstK2cuB23uBeYMx+YuB3l6gQeGTsV6Q58nTMaxtcl1h4UKz59Ufw3pA7rsszgeUZk40utgP8xdHo7npWKfYlmj4F/63RCMZjdbUREZkOAEAVlA4ICYAAADQAgCdASogACAAPlUokUYjoqGhKAgAcAqJaQAAPaOgAP78qAAAAA==" alt="" width="38" height="38">
-                <div><span class="trait-name">One Monster Band</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">One Monster Band</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1386,7 +1386,7 @@
             <tr data-group="solo" data-trait="boy-band" data-alias="boy band" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRqoBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSF4BAAABkCtt/2In3ykT2Jk/LmXugMriLhWduzvb41C7u5ShWu7A3TZBt0Mrr06qM2/x+//3v8MVRMQE6H+eHJpc0a1BHRnxDN6qZBODU+HGYsOmCqb/oXMtdnR6H/XZcTug85CHN7MhjbsPnWvNG7gGz+KA+9iFo1gXVRDs7jZFXHeJXaZb8ccCdwCOKb4gsnBRLoc8M7fHIHeKdzmkKRxNIXeq0uUEc6dqXe4bcyq/fn1ArXVTb1Vw3Trz4UNI2812hX88l9QKRyVBnia6CBeVpDlIOgqSZgAr1QLwJFFra5I8AWjRSjz6B5zMDBck6TQ2Own8M+so+dP88XjXGXV8DjFXmk/4c4f8N02aAb2+LDU35XcXzN55j6Fdaoe7XYfMhYC0dQK/zzuxVWUXPPGMz5Zmj3ueLFD5pl+mXZLazecmxe5qNBp0mS6zRNG14VNF6M2ZJaqgVqs5Z5xTpUaVAlZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Boy Band</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Boy Band</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1402,7 +1402,7 @@
             <tr data-group="solo" data-trait="producer" data-alias="producer" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRowBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSEABAAABkGtr27FH9wEEv+IcwN8FvT22WbO2ahsda9u2bdszYfdexfu8P0Z1REyA/p2DYWfE2AmDM9EJrPZW45xLpDcJ4FuelPfNG5laJCId8ILOuSNSJBKYDCcj99J5GjkJk62XwCVS/gRcAl5aBLeGthFM4a1Xd9O6WeO9TWl7I3BMK6wVOg80bg+dpEET+JhU5Klzzj2NKPmRCWrgpDV5l+xqq1r2rslWOOmCSSv9j6GPabTDs5kJpR2f+Qzavcf4m/r0iaRQNWAz/mOPrEpqz067VGgtrK+vn28tbm5unt1jFErybsrMuQKXZRZd8iRpLzBYWshCaTQMkGazNk9NwF5vhLWCFTnpjfB0E84lpHIpfgmuSsqREufgpszKDuiY11jROKMXoGNRc1XzlA7oqLRU30FGO+oVTmzsSK9jY0L/h1ZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Nhà Sản Xuất</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Nhà Sản Xuất</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1418,7 +1418,7 @@
             <tr data-group="solo" data-trait="collab" data-alias="collab" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRjIBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSOUAAAABgCNtn/rk2wtkcOi8Tom7yw3o08MNmBwAUqX19HjtblumywGwPcB/5iv2t7/F64iYAPwLjTEGqUzBUrSFTArGGKMaKDCyMBCRSxid5FT1JFTcDSX1UKelchpOImk7pVvq8greCqOMaDpXcNSrxaApr6h51M/ALwX4KU0Atr+EJyeOn+O20jM7aVDv1QKbEHV73mhg/jMGPdxK60KPag9ipxWY9jY0tktCW0Nw2cHBrFPcNEHZ8GJvoD7+Hu5Jsp9Bki/9AJqaACy/kaRqiuR5P5Td5ySnFE3Pz4U1RC4Xnp+bQv9bAFZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Collab</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Collab</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="bronze" title="Mốc Đồng">3<span class="visually-hidden"> Đồng</span></span></span><span class="tier-step"><span class="tier-separator" aria-hidden="true">&gt;</span><span class="tier" data-rank="gold" title="Mốc Vàng">5<span class="visually-hidden"> Vàng</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1435,7 +1435,7 @@
             <tr data-group="solo" data-trait="freestyle" data-alias="freestyle" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRm4BAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSCIBAAABkGNb27E9V/8btVHZtv846fzExgQ0ANtOBmDbTmo7pV2d4n5ehHVETID+i0c+AO4PiW83/qVh8LebkQRO9y0bGeVBgFO5KWCNWdTeHoDfyWGO8dC0S752n5PD9AOV20PJ4+SARdJD4BWBntuAk8PWawOhPcPAyeH9VK9LvvU9PT3tqUabnRyBd5KSPpjnWQrdTshLavyAfbW+J4SUM9ccWweLNdb8/PlzZSip+Tus0yQYq1XmYL6iNt+ASdrN2zqd5HWfYkw+Bot2w9vU1GmKsz5By/CeVbwX3lVr7CfD7limA2NV/cQwI4aEdwDLlH7aUBxtOcDZYkm7zdeUKEXA4xnyOoDbKREuwvJMBTZ+hQMKP4wjmQqbeG2TwiedG6N/NlZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Freestyle</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Freestyle</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1452,7 +1452,7 @@
             <tr data-group="solo" data-trait="8-bit" data-alias="8 bit" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRmYBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSBkBAAABgCNt/+LkQ7dO6dW/xt0d2tS5gd8Bh+qf4RTu7nAJh86rzHaZ/U1+xf52+QfpI2IC8L+GF29uFsNl6C2JfcYqn6WXSlNNJc8mU31efaYCRRaLAVOYlCZhfrLIXJxEOVeYV1DWLeYtc0rXSXVamVCayItIq+8ENZE/Ih30tcTiBNLkpDDOYs4PUq+uPYi7rq8cfIaA0LTNTHfpifHUrcNsT8WAmNfr2RCAaZuIyHEcx54CMHb95aGY+aoDCGoSdRDovGJmJSXZfdQBKE2kFdB5zO6ktCUwHylAKUAds7wlqTWJaU8Bao9YXlMS0HotMPPyMntet8J3/FHyfozju1bi0c9jwoJBa7YgFWYtGA5qVz6IMgZ1Pog/FgBWUDggJgAAANACAJ0BKiAAIAA+VSiRRiOioaEoCABwColpAAA9o6AA/vyoAAAA" alt="" width="38" height="38">
-                <div><span class="trait-name">8-Bit</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">8-Bit</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1469,7 +1469,7 @@
             <tr data-group="solo" data-trait="beat-master" data-alias="beat master" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRtgAAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSIwAAAABcFrbdqzcEiiB3wYqEvkc9pWSElINOppZU8WsMyf/MviIYOC2kSIv8+En8DNh2oVeuK7H5B0GYbsccGEcbrYvzArznFZy4WwA4QjtImwjhBD+mldj1BMUVdDZFE3QmTw6wY+1pQ3BlmIeAyya6zE8vsFPoTei3wv9Xr/yXbg5HPlfvoX7r8Nuwq8EAFZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Phối Nhịp</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Phối Nhịp</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1485,7 +1485,7 @@
             <tr data-group="solo" data-trait="disco" data-alias="disco" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRp4BAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSFEBAAABkJtt22JF7zUZTgluGRGZuzMV4A6pR2camOtUgBTgEulJIXPWd7ON3PV/gvG9KCAiFLlt20in7ulP6HE5+AZedcekcM3RID6n5KwVRmL/ulEdAcut+992BC7U6Qa4ugLurc7fuKE4cKNRANcFfnda9+CEtQKj2gIYGfE4sOYBW5F2GlNWZkynoqxpbW2tVlFj45F5Kj01R42NRapubW2t9S8IsKcUGDMvzRsDKe0B77I8hgFWlfEok8o8MloFGPc4Bhjp+QqkJSkNfO0ZAdj1eEvQtO+1CtME/eiBn4uFYgUsXrjAr6R84ModKVaExSPu1X8heSGyi6K7JJ8o5F1SygBUSVUAGaUAhkPedde/kRVpxb/NXYDI37vJpXTJpmJrQ1UV2LH2w7x18DvBv3T8fz3+v5Zc314S5EKyf99b5RG5ipXLqfBcxrP7lS/Xj0oBAFZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Disco</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Disco</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1501,7 +1501,7 @@
             <tr data-group="solo" data-trait="goth" data-alias="goth" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRnwBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSDABAAABkLpt2/FJd5o2x3wTmWwmM//+gola27tfXCXbVrNt7751m23zO67w4hj2iJgAjaZR5IkGIBp/8Av3fSeS5MS0rKDx34Av8qc9ShJ+TQvYgL04ZEqSANs8K3C2hZQ6WOHIx90QoGbcLdZ6z7KQMZ591gvPswxf5hvPewvAAJzyrQIwAJ5ZBy125Dp2Yl+IgXbHNeG+lysV3sWddcHX0eHh98y5P/A2ZoEso274fMnym88QyzjOLtVCXtaYsMc11jxjTWnRQroEHOmYDIu6NgNKEat9niVp4XVZHdLkKVIVUKNrsQK7eny2K5UKsYG5rhjQAB6CH4WOd3BoINqBu9YNoH0gdAjYKe0EDmlA8wywcwfwMH1glPcV57t6DXTJV+tdjQa+5Da8q9FgRsZEGmUBVlA4ICYAAADQAgCdASogACAAPlUokUYjoqGhKAgAcAqJaQAAPaOgAP78qAAAAA==" alt="" width="38" height="38">
-                <div><span class="trait-name">Goth</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Goth</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1516,7 +1516,7 @@
             <tr data-group="solo" data-trait="hype-man" data-alias="hype man" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRpYBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSEoBAAABkFvbtmo3uwF9nT+GGmAyMzM3gaGggY9ihXYHMjNT5IjZFlNkipgiRys495GHC4iICdD/tvdwVu/epVXjRgmecPl8vINzJkmj7oQk1c6MxJtjzCR7G+MlM7HWAGNmbwmekM4C6+P0A4yZJJCkEwDVOPcdYxZxAv8gzscAYxY4QfBHHFLOzhJU9uzZHrlnT8VtjqqHr+1K2P4zlg4cqFcFenUcTqsIFW3evNlieIDcPtgvgJxi4rcEOrRvfz7QugK/PGpAvdCrYC8cUzkgSWPue6ta8+oAWKzWnFp/uTHX4/hSWLas96f72btyZekbvsfV/XHp/qlz6kmvR+EbrlB4HPW0VHI3FGmvgbtSKdQr3QMmLEr2GhgvfwotDIwBE6a4dp7gi6NHFwheNiU88s19Otr7133uVHI7QcwTplStc9JNdpoybGrSvw5WUDggJgAAANACAJ0BKiAAIAA+VSiRRiOioaEoCABwColpAAA9o6AA/vyoAAAA" alt="" width="38" height="38">
-                <div><span class="trait-name">Khuấy Động</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Khuấy Động</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1531,7 +1531,7 @@
             <tr data-group="solo" data-trait="mariachi" data-alias="mariachi" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRmYBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSBkBAAABkGpt27FN1++/2dgG23+2bfvfAkw0kr70ram2bdtpkpk8853heTXqETEB+rc23vldG7kTbREd7dEZuBMjFW57I++403cHLv0OyyWvVtgVepVpdyPFi9Io6ZkNN2KcRY0dByalJsN/A7jrqOQF5odM6TDQmPIN6HNyBuuPlYq7A5/KyoDtTnB4fqbxE3wtmwGiPbH3XYXtDj55YLndbiUQCAQCrui2kZNoOXoUadMICwvPDIk9gw5kv5Ka0NBnQJYk2WU7kL9a6gAaLfa3GYtyWw34jSQVGHK9ByBDpnHXVQfmnQyjDRhykejD/k2sfPBKbjqP29VLV3iV5UZS4qb3xnYpls9Z8rQXWCvJd6VS3j5nT5UkDeo/CgBWUDggJgAAANACAJ0BKiAAIAA+VSiRRiOioaEoCABwColpAAA9o6AA/vyoAAAA" alt="" width="38" height="38">
-                <div><span class="trait-name">Mariachi</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Mariachi</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1547,7 +1547,7 @@
             <tr data-group="solo" data-trait="melodic-heart" data-alias="melodic heart" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRjABAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSOQAAAABgGPb2rHn1n+lNhqCK6tVaaPOAKzKSWeN4O/DLq1t2+YJv//91soAImIC9I86bbviT2PVtjltUzUUKs7IVtwvzgeWDEGXR5KaocAUd/mSHPvsG4OJIKkZBsxBtRz7YKoaYCap3JyCpwA6f+SvDfnyezVWhyzF/QyWFDxjgWQrAxhts6IBI1OWJAXHxcbGXsBW/gLcAfjya8NWvlQId2lXANW+/VoKdPsNA8cuM/MAfso6hg4zjT+GJdcox04jin8BIiV1UGZGTi+cSVKE15BUcUa6JDmNKWzyzCWbKyrsUpBt/ydWUDggJgAAANACAJ0BKiAAIAA+VSiRRiOioaEoCABwColpAAA9o6AA/vyoAAAA" alt="" width="38" height="38">
-                <div><span class="trait-name">Du Dương</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Du Dương</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1563,7 +1563,7 @@
             <tr data-group="solo" data-trait="record-mogul" data-alias="record mogul" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRmABAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSBQBAAABkKNt27FHdx99ijovwe7cpbO3YNu22TlZhZP3O9Klculkpr2H7/MNFhARE4D/7aoy/swqqQyPXlsArJKkMoDSm3QR+dqyyl+q0hvSC+m/sVedmpqaWr3nVZeD3zpdXrgJcCbOSPJswkGCK3PQRc0uOIbIUNS+NCD1UdR8uiQvRSPULUwj2SqIpu40cEmWCkZ1TmCgnOUQqt8cpscYxoltl0NKkjfkIQC0sB+AdSQqTSfTsXBi5PMaSPxKwZdE4JpF2Do2Y8jcqkcKTsIBlLMTADbJR1ICoNy2rwICYmM2+WslKWc/ArBFzVFBKekC9dQNE7SSzMij7iikLum+6SiIQ11qK0MGjOqMwtuwUfWTGg3D/xRWUDggJgAAANACAJ0BKiAAIAA+VSiRRiOioaEoCABwColpAAA9o6AA/vyoAAAA" alt="" width="38" height="38">
-                <div><span class="trait-name">Hãng Đĩa</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Hãng Đĩa</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1579,7 +1579,7 @@
             <tr data-group="solo" data-trait="tango" data-alias="tango" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRkwBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSAABAAABkIJt2/lnT5vtZNv2Fu2kpuRktCXb7rbtxUXb/NLvuMNP7z7liJgA+t90z6qudvuBlDXwtzUZed1CdFuTheEogLUU6gaAMga+b8BJKIUeg/+gJCsDQBWFdkC0Vk4G8OabOgOJD7mnwG2siAuAkTcwvBWZA3MPAWsw3ybBSFmvItsaQnQmrTcDwr0aJJoh4Ve7Ma0JfCWQ1FOh7RxVImPw9+1JcgaAgwZ/4rfzakhuSBCJPwIfEcTaaFcrAVjWJNm6s8VEZJSHXZpGETGcxatTYv8vII+m3YhhJkR/GZEWMVThOE7Ik9jmizx7EuMpoSYFYp3PcdxFkxn9oIkL/bsBVlA4ICYAAADQAgCdASogACAAPlUokUYjoqGhKAgAcAqJaQAAPaOgAP78qAAAAA==" alt="" width="38" height="38">
-                <div><span class="trait-name">Tango</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Tango</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1595,7 +1595,7 @@
             <tr data-group="solo" data-trait="windblessed" data-alias="windblessed" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRjQBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSOcAAAABgGttewHm27pmrNsr8GqvtrXb1m7b3bramG2O9gX8RfIn5RwRE4D/o0tB59ITKZcGCt01Ui5J/yKSM0BmNxlk2kM1YMpKhZRLI69guxR0LjEWLz5189Q+AFIuiIierDi021Ue4OMD4eOTNfBA0mxwN0n/IRjsBr0ue/BdeA9r2fbQXpBcZnl7e+OzU+7UiWB5S4iuNkZqBue3iIhCwB+RcVuhu6DTCv1C3gBMiuKepaUlyQT0VxsCBdyjluhzJgw2EPMuACZ9GJMCX3IUD8OKeguYDvk04AjzDUQDjvjKywZLfK0lfigAVlA4ICYAAADQAgCdASogACAAPlUokUYjoqGhKAgAcAqJaQAAPaOgAP78qAAAAA==" alt="" width="38" height="38">
-                <div><span class="trait-name">Ân Phong</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Ân Phong</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1610,7 +1610,7 @@
             <tr data-group="solo" data-trait="synthwave" data-alias="synthwave" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRhYBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSMoAAAABBrjRtsdRRAcuggK2AI6fG7KrAQo4S9hxRMS4BA8RGWUwzkgh2pj7yPVxSLLsgfxVREwAf6m1MwGltTx2q8RiGRr1bHpdqnfpcaGMJcmU1VJmeUqKZU4ZvChziSl7pBrOskdGudAp6gEBXUmqlRiDOjbpRL14IO63kT/avhOHS7XoJoGpeF5wXIt5h/y2Kw+6cSw8i+kvBT2gjDYKY7WUT88OBuLMgDc9roNRufC5/M4cDoQ5wMSVSzXRumCERuxGNKiNwgat3P8PVlA4ICYAAADQAgCdASogACAAPlUokUYjoqGhKAgAcAqJaQAAPaOgAP78qAAAAA==" alt="" width="38" height="38">
-                <div><span class="trait-name">Synthwave</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Synthwave</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1625,7 +1625,7 @@
             <tr data-group="solo" data-trait="country" data-alias="country" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRpIBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSEYBAAABkGJr2xpJ7wqKTrXsLaSZeSHMslRbZhh0DDnts4EGy+iGZxRDVvCI7///ypCPiAnQH1wq+coZtV34LjqyWaLiqrCcSUNK4kpIGzJoSAkhbahqNgUqrgqQzoZ1nwEcy104Bjjr9kWH2KO8R/kj7GHkiD5h47wC87HhU2Q+YWNVGRs+SYqwl6r60hBJhYB5fo1IHYfcDihI2jU8k94DI7oPH1W+jd2VpMKJoV/YqQ5APdiTglEhCfoekhTkHQQ6XVyZTmBQocXl7z6rTpaLCiwODhalXJBUHBws+q6ATuWmk/fmTTIsdQJXPoCXZQXX3ACEsamujcmBgYGByY0urRGWGLp0hfNKXdjEV+94Wa511dbcOOp9mjPEaj2F01bF2DmFPjU8kPMB9qnC7xlOZ1pbZ06x91Rt3x7Be33KsP7OoevwTr3+o1ZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Country</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Country</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1640,7 +1640,7 @@
             <tr data-group="solo" data-trait="composer" data-alias="composer" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRqoBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSF4BAAABkINt27E3d2zb5uSktm3btiZP9h5nqzVGU93dmv7pbY5sxTV8rPaImAD9J2vuALTWWApbDXBnnKvNOE6TFg9hf9bFZhjcNGrURfgmDcGZESN2AlscEgcZiFDqqNSbME3wQCOKpZdQaHcSmqT3WCVspWK4YveaVikIa7/UbVMjtfDRDhZIQY+AlnQprht4JGkuOI2VgoLKgiQNmxEnJSRIUg7UuCq79gjHRzdqJDW6OSQdx+Px0NC9INs7fM8WYFqWja+umTr1ggEqQt/QazcO2iwb5LjBch3m2akNDgGmZdn48VOnTu0wwF54LMfEATB4NBAId1KiwcdAvdyOMt4C9XI/ygBfJzyBrxOeAKZeXlcA67QO1mkdcEjeB2CcCmGcCqFHPq5wt9KPZlinebBO62CCH3nwdcIT+DrhCYz2YyKufbnq7rIfH9x9SvXhqrsbsT6odHevXe+xCv1DAVZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Composer</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Composer</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1656,7 +1656,7 @@
             <tr data-group="solo" data-trait="emo" data-alias="emo" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRqQBAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSFcBAAABkLNt2zG5A7rXtq1vqinX3q1mym1Z2bat2Kls27btpLft7w7e73sniIgJwN/e5PqnrjxJ+lN8kiRwDrHQRfK9ESi98NlkAafssXWvSV6IvUDehLTTzCfUbZIqekL9FyA7i9KzJGapcuosXdWqJdRqHYpqGVXRWkzZO9+/fye5SMPri5R5h+CLpyiPsieg3PmNuaIpUrGAIpgi2iq4r9UPAPH3SG4VnfztvlFjFYSG2eQxXQ2OewQX3XFxJB6wsjLULBRtJfnZ0bHht7PuwEWSG2sMVlYQzyB5CEggud8ZQA+FD3w1Ckn2AHjNBc4A4HVUUA5NX5LpAOY0Q+wx98WLAxnQuYgMA+AI55zmKpMX5I2kLQD/JZ9I8vMyfyl0EEAqdaZKYYktUkl+WtLcuuwzyVQpW1tcJS+EAUDkRfKqFKB8+3bHG0LvO9++KXJQZpqhaZ6p4P8JAFZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Emo</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Emo</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1671,7 +1671,7 @@
             <tr data-group="solo" data-trait="indie" data-alias="indie" role="row">
               <th scope="row" role="rowheader"><div class="trait">
                 <img src="data:image/webp;base64,UklGRvwAAABXRUJQVlA4WAoAAAAQAAAAHwAAHwAAQUxQSK8AAAABgBRte9xG/0wIhMDaCkLuXX4wurYIesytDIzAEP4JAZ2CIBAM4T1o+9UpgIiYgNAtzeA+L66IsEavU1AKNJw8JG7Ski2KQ6ayL8gOCa4KVwVVSGMGZmAGZmBjDP8/86OqvjVVNY4lBtOY5L4sDnHr2aJDCJcHsCzA4xKcgd0OCO7P2tPvXrv7/cCywK/fF9Vvv7fau9+hdvKTmkywIs9Yi3XGrbjNSEWaoYXOaP4tAFZQOCAmAAAA0AIAnQEqIAAgAD5VKJFGI6KhoSgIAHAKiWkAAD2joAD+/KgAAAA=" alt="" width="38" height="38">
-                <div><span class="trait-name">Ca Sĩ Độc Lập</span><span class="group-name">Độc nhất</span></div>
+                <div><span class="trait-name">Ca Sĩ Độc Lập</span><span class="group-name">Hệ độc nhất</span></div>
               </div></th>
               <td role="cell"><div class="tiers"><span class="tier-step"><span class="tier" data-rank="unique" title="Mốc Độc nhất">1<span class="visually-hidden"> Độc nhất</span></span></span></div></td>
               <td class="effects" role="cell">
@@ -1903,8 +1903,8 @@
       table.classList.toggle("economy-view", isEconomy);
       let count = 0;
       for (const { row, group, names, economy } of rows) {
-        const match = (isEconomy ? economy : active === "all" || active === group) &&
-          names.some(name => name.includes(query));
+        const inGroup = active === "all" || active === group || (active === "he" && group === "solo");
+        const match = (isEconomy ? economy : inGroup) && names.some(name => name.includes(query));
         row.hidden = !match;
         count += Number(match);
       }
@@ -2007,9 +2007,8 @@
     }
 
     function renderMatrix() {
-      const axes = { toc: [], he: [] };
+      const axes = { toc: [], he: [], solo: [] };
       for (const { row, group } of rows) {
-        if (group === "solo") continue;
         const unitsBySlug = new Map([...row.querySelectorAll("[data-unit]")].map(button => [button.dataset.unit, button]));
         axes[group].push({
           name: row.querySelector(".trait-name").textContent,
@@ -2026,15 +2025,17 @@
         row.append(cell);
       }
 
+      const roles = [...axes.he, ...axes.solo];
+      matrixTable.style.setProperty("--matrix-columns", roles.length);
       const header = matrixTable.createTHead().insertRow();
       addHeader(header, "col", "Tộc / Hệ");
-      for (const trait of axes.he) addHeader(header, "col", trait.name, trait.icon);
+      for (const trait of roles) addHeader(header, "col", trait.name, trait.icon);
 
       const body = matrixTable.createTBody();
       for (const origin of axes.toc) {
         const row = body.insertRow();
         addHeader(row, "row", origin.name, origin.icon);
-        for (const role of axes.he) {
+        for (const role of roles) {
           const cell = row.insertCell();
           const common = [...origin.units].filter(([slug]) => role.units.has(slug));
           if (common.length === 0) {
