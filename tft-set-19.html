@@ -28,6 +28,14 @@
     button, input { font: inherit; }
     :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     [hidden] { display: none !important; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+    ::-webkit-scrollbar-thumb { border-radius: 999px; background: #6e607d; }
+    ::-webkit-scrollbar-thumb:hover { background: #8e7d9f; }
+    ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+    @supports not selector(::-webkit-scrollbar) {
+      * { scrollbar-width: thin; scrollbar-color: #6e607d transparent; }
+    }
     .shell { width: 100%; padding-inline: clamp(14px, 2vw, 24px); }
     .hero {
       position: relative;
@@ -600,6 +608,16 @@
       white-space: nowrap;
     }
     @media (max-width: 760px) {
+      .filters {
+        flex: 0 0 100%;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 4px 4px 7px;
+        scroll-padding-inline: 4px;
+      }
+      .filter-group { flex: none; flex-wrap: nowrap; max-width: none; }
+      .filters button { flex: none; white-space: nowrap; }
       .hero { min-height: clamp(184px, 54vw, 255px); margin-block: 14px 22px; padding: 16px; border-radius: 14px; }
       .table-frame { border: 0; }
       #traits, #traits tbody { display: block; background: transparent; }
