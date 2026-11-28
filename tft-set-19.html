@@ -138,21 +138,42 @@
       100% { transform: translateX(427%) skewX(-23deg); opacity: 0; }
     }
     h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.035em; }
-    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin: 0 0 14px; }
-    .status { margin: 0; color: var(--muted); font-size: .875rem; }
-    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 20px; margin-bottom: 16px; }
-    .search { display: grid; gap: 4px; width: min(100%, 400px); font-size: .83rem; font-weight: 650; color: var(--muted); }
+    #heading { margin-bottom: 14px; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 10px 14px; margin-bottom: 16px; }
+    .search { position: relative; width: min(100%, 360px); }
     .search input {
       width: 100%;
       min-height: 44px;
-      padding: 8px 13px;
+      padding: 8px 42px 8px 13px;
       color: var(--text);
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 1rem;
     }
-    input::placeholder { color: #a99eb6; }
+    .search input::placeholder { color: #a298b2; }
+    .search-icon {
+      position: absolute;
+      top: calc(50% - 8px);
+      right: 17px;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #a298b2;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .search-icon::after {
+      position: absolute;
+      top: 9px;
+      left: 8px;
+      width: 7px;
+      height: 2px;
+      border-radius: 1px;
+      background: #a298b2;
+      transform: rotate(45deg);
+      transform-origin: left center;
+      content: "";
+    }
     .filters { display: flex; flex-wrap: wrap; gap: 6px; }
     .filters button {
       min-height: 44px;
@@ -324,7 +345,6 @@
       .shell { width: calc(100% - 28px); }
       .hero { min-height: clamp(184px, 54vw, 255px); margin-block: 14px 22px; padding: 16px; border-radius: 14px; }
       .hero-art { object-position: center 46%; }
-      .toolbar { align-items: stretch; }
       .table-frame { border: 0; }
       table, tbody { display: block; background: transparent; }
       thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -357,16 +377,13 @@
       </div>
     </header>
     <main>
-      <div class="section-head">
-        <h2 id="heading">Bảng tộc/hệ</h2>
-        <p class="status patch"><strong>PBE 19.1</strong> · Dữ liệu ngày 28/11/2026</p>
-        <p class="status" id="status" role="status">47 tộc/hệ · 94 tướng</p>
-        <p class="status">Rê chuột hoặc chạm vào chân dung để xem tướng, vào mốc ◆ để xem nhiệm vụ.</p>
-      </div>
+      <h2 id="heading">Tổng quan</h2>
+      <p class="visually-hidden" id="status" role="status">47 tộc/hệ · 94 tướng</p>
       <div class="toolbar">
-        <label class="search" for="search">Tìm theo tộc/hệ hoặc tướng
-          <input type="search" id="search" placeholder="Ví dụ: Ahri, Cổ Phong" aria-controls="traits" autocomplete="off" spellcheck="false">
-        </label>
+        <div class="search">
+          <input type="search" id="search" placeholder="Tìm tộc/hệ hoặc tướng" aria-label="Tìm tộc/hệ hoặc tướng" aria-controls="traits" autocomplete="off" spellcheck="false">
+          <span class="search-icon" aria-hidden="true"></span>
+        </div>
         <div class="filters" role="group" aria-label="Lọc theo nhóm">
           <button type="button" data-filter="all" aria-pressed="true" aria-controls="traits">Tất cả</button>
           <button type="button" data-filter="toc" aria-pressed="false" aria-controls="traits">Tộc</button>
@@ -1080,6 +1097,7 @@
       </div>
     </aside>
     <footer>
+      <p class="patch"><strong>PBE 19.1</strong> · Dữ liệu ngày 28/11/2026</p>
       <p>Dữ liệu thử nghiệm có thể thay đổi khi ra mắt chính thức. Số trên chân dung là giá vàng. SMCK là Sức Mạnh Công Kích, SMPT là Sức Mạnh Phép Thuật.</p>
       <p>Ảnh và dữ liệu trò chơi thuộc Riot Games. Nguồn
         <a href="https://teamfighttactics.leagueoflegends.com/vi-vn/news/media/tft-set-19-prismatic-tour-overview/">Tổng quan của Riot</a>
