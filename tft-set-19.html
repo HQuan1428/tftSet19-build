@@ -110,10 +110,17 @@
     }
     .patch strong { color: var(--gold); }
     @media (prefers-reduced-motion: no-preference) {
+      .hero { --first-light: .15s; --second-light: .58s; }
       .hero-art { animation: stage-art-in 3.4s ease-out both; }
-      .hero-lights::before { animation: stage-light-on 1.8s ease-out .15s both; }
-      .hero-lights::after { animation: stage-light-on 1.8s ease-out .58s both; }
+      .hero-lights::before { animation: stage-light-on 1.8s ease-out var(--first-light) both; }
+      .hero-lights::after { animation: stage-light-on 1.8s ease-out var(--second-light) both; }
+      .hero-copy .eyebrow { animation: stage-text-in .38s ease-out var(--first-light) both; }
+      .hero-copy h1 { animation: stage-text-in .62s ease-out var(--second-light) both; }
       .hero-sweep { animation: stage-sweep 2.8s ease-in-out .82s both; }
+    }
+    @keyframes stage-text-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
     @keyframes stage-art-in {
       from { transform: scale(1.045); opacity: .79; }
