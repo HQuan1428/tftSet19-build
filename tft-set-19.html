@@ -94,6 +94,19 @@
       pointer-events: none;
     }
     .hero-copy { text-shadow: 0 2px 16px #130b25; }
+    .banner-motion {
+      display: block;
+      min-height: 32px;
+      margin: -13px 0 13px auto;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: .8rem;
+      cursor: pointer;
+    }
+    .banner-motion:hover { color: var(--text); border-color: var(--accent); }
     .eyebrow {
       margin: 0;
       color: #f1ddff;
@@ -378,6 +391,7 @@
         <h1>Nhạc Hội Muôn Màu</h1>
       </div>
     </header>
+    <button class="banner-motion" id="banner-motion" type="button" hidden>Bật GIF</button>
     <main>
       <h2 id="heading">Tổng quan</h2>
       <p class="visually-hidden" id="status" role="status">47 tộc/hệ · 94 tướng</p>
@@ -1213,6 +1227,22 @@
   }
   </script>
   <script>
+    const bannerSource = document.querySelector(".hero-picture source");
+    const bannerMotion = document.querySelector("#banner-motion");
+    const systemMotion = matchMedia(bannerSource.media);
+
+    function updateBannerMotion() {
+      bannerMotion.textContent = matchMedia(bannerSource.media).matches ? "Dừng GIF" : "Bật GIF";
+    }
+
+    bannerMotion.addEventListener("click", () => {
+      bannerSource.media = matchMedia(bannerSource.media).matches ? "not all" : "all";
+      updateBannerMotion();
+    });
+    systemMotion.addEventListener("change", updateBannerMotion);
+    updateBannerMotion();
+    bannerMotion.hidden = false;
+
     const search = document.querySelector("#search");
     const status = document.querySelector("#status");
     const empty = document.querySelector("#empty");
