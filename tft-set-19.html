@@ -403,28 +403,29 @@
     }
     .footer-source-groups a:hover { text-decoration: underline; }
     .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px 20px;
       margin-top: 18px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
     .footer-top-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-      padding-inline: 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      position: fixed;
+      z-index: 4;
+      right: calc(14px + env(safe-area-inset-right, 0px));
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
       background: var(--panel-strong);
-      color: var(--text);
+      color: var(--accent);
+      box-shadow: 0 3px 14px #100e19a8;
+      font-size: 1.45rem;
+      line-height: 1;
       text-decoration: none;
     }
-    .footer-top-link:hover { border-color: var(--accent); }
+    .footer-top-link:hover { background: var(--accent); color: var(--page); }
     @media (max-width: 760px) {
       .footer-content { grid-template-columns: minmax(0, 1fr); }
     }
@@ -1489,9 +1490,9 @@
       </div>
       <div class="footer-bottom">
         <p>Ảnh và dữ liệu trò chơi thuộc Riot Games.</p>
-        <a class="footer-top-link" href="#top"><span aria-hidden="true">↑</span> Về đầu trang</a>
       </div>
     </footer>
+    <a class="footer-top-link" href="#top" aria-label="Về đầu trang" title="Về đầu trang"><span aria-hidden="true">↑</span></a>
   </div>
   <script type="application/json" id="unit-data">
   {
