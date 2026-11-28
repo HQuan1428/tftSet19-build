@@ -148,7 +148,17 @@
       transform-origin: left center;
       content: "";
     }
-    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filters, .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-group { max-width: 100%; }
+    .filter-group--views { position: relative; padding-inline-start: 11px; }
+    .filter-group--views::before {
+      position: absolute;
+      inset-block: 10px;
+      inset-inline-start: 4px;
+      width: 1px;
+      background: var(--border);
+      content: "";
+    }
     .filters button {
       min-height: 44px;
       padding: 7px 13px;
@@ -633,13 +643,17 @@
           <span class="search-icon" aria-hidden="true"></span>
         </div>
         <div class="filters" role="group" aria-label="Lọc theo nhóm">
-          <button type="button" data-filter="all" aria-pressed="true" aria-controls="traits">Tất cả</button>
-          <button type="button" data-filter="toc" aria-pressed="false" aria-controls="traits">Tộc</button>
-          <button type="button" data-filter="he" aria-pressed="false" aria-controls="traits">Hệ</button>
-          <button type="button" data-filter="economy" aria-pressed="false" aria-controls="traits economy-units">Kinh tế</button>
-          <button type="button" data-filter="true-damage" aria-pressed="false" aria-controls="true-damage-cashout">True Damage</button>
-          <button type="button" data-filter="matrix" aria-pressed="false" aria-controls="trait-matrix">Ma trận tộc/hệ</button>
-          <button type="button" data-filter="solo" aria-pressed="false" aria-controls="traits">Độc nhất</button>
+          <div class="filter-group">
+            <button type="button" data-filter="all" aria-pressed="true" aria-controls="traits">Tất cả</button>
+            <button type="button" data-filter="toc" aria-pressed="false" aria-controls="traits">Tộc</button>
+            <button type="button" data-filter="he" aria-pressed="false" aria-controls="traits">Hệ</button>
+            <button type="button" data-filter="solo" aria-pressed="false" aria-controls="traits">Độc nhất</button>
+            <button type="button" data-filter="economy" aria-pressed="false" aria-controls="traits economy-units">Kinh tế</button>
+          </div>
+          <div class="filter-group filter-group--views">
+            <button type="button" data-filter="true-damage" aria-pressed="false" aria-controls="true-damage-cashout">True Damage</button>
+            <button type="button" data-filter="matrix" aria-pressed="false" aria-controls="trait-matrix">Ma trận tộc/hệ</button>
+          </div>
         </div>
       </div>
       <section id="trait-matrix" aria-labelledby="matrix-heading" hidden>
