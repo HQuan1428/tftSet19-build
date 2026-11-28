@@ -234,6 +234,31 @@
       line-height: 1.5;
     }
     .effect-milestone { color: var(--gold); font-weight: 700; }
+    .economy-note { display: none; margin: 0; }
+    .economy-view .effect-list { display: none; }
+    .economy-view .economy-note { display: block; }
+    #economy-units { margin-bottom: 20px; }
+    #economy-heading { margin: 0 0 12px; font-size: 1.1rem; }
+    .economy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .economy-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    .economy-card .unit-trigger { flex: 0 0 76px; width: 76px; }
+    .economy-card p { min-width: 0; margin: 0; font-size: .88rem; overflow-wrap: anywhere; }
+    .economy-cost { display: block; color: var(--gold); margin-bottom: 4px; }
     .effect-stat { white-space: nowrap; }
     .effect-stat::before {
       display: inline-block;
@@ -397,9 +422,14 @@
           <button type="button" data-filter="all" aria-pressed="true" aria-controls="traits">Tất cả</button>
           <button type="button" data-filter="toc" aria-pressed="false" aria-controls="traits">Tộc</button>
           <button type="button" data-filter="he" aria-pressed="false" aria-controls="traits">Hệ</button>
+          <button type="button" data-filter="economy" aria-pressed="false" aria-controls="traits economy-units">Kinh tế</button>
           <button type="button" data-filter="solo" aria-pressed="false" aria-controls="traits">Độc nhất</button>
         </div>
       </div>
+      <section id="economy-units" aria-labelledby="economy-heading" hidden>
+        <h3 id="economy-heading">Tướng tạo vàng hoặc XP</h3>
+        <ul class="economy-grid" role="list"></ul>
+      </section>
       <div class="table-frame">
         <table id="traits" role="table" aria-labelledby="heading">
           <thead role="rowgroup">
@@ -494,6 +524,7 @@
                 <li><strong class="effect-milestone">Mốc 5 (Mặt B)</strong> · <span class="effect-stat effect-stat--heal">Hồi Máu người chơi</span> và cho XP</li>
                 <li>Đổi thưởng mỗi 4 vòng</li>
               </ul>
+              <p class="economy-note">Mốc 3 · Đổi Hào Nhoáng lấy thưởng có thể gồm <span class="effect-stat effect-stat--gold">vàng</span>. Mốc 5 Mặt B nhận 2 XP sau giao tranh. Mốc Kim Cương rơi <span class="effect-stat effect-stat--gold">vàng</span> khi hạ gục.</p>
             </td>
               <td class="lineup" role="cell"><ul class="champions" aria-label="Tướng thuộc True Damage">
                 <li class="champion" data-champion="kennen" data-search="Kennen" title="Kennen · 1 vàng"><span class="portrait cost-1"><img src="data:image/webp;base64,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" alt="" width="39" height="39"><span class="price" aria-hidden="true">1</span></span>Kennen<span class="visually-hidden">, 1 vàng</span></li>
@@ -518,6 +549,7 @@
                 <li><strong class="effect-milestone">Mốc 7</strong> · Cho <span class="effect-stat effect-stat--gold">vàng</span> và vật phẩm</li>
                 <li><strong class="effect-milestone">Mốc Kim Cương</strong> · Đưa fan lên sân khấu</li>
               </ul>
+              <p class="economy-note">Mốc 7 · Sau mỗi 2 giao tranh với người chơi, nhận <span class="effect-stat effect-stat--gold">vàng</span> và vật phẩm tiêu thụ.</p>
             </td>
               <td class="lineup" role="cell"><ul class="champions" aria-label="Tướng thuộc Ionic Spark">
                 <li class="champion" data-champion="elise" data-search="Elise" title="Elise · 1 vàng"><span class="portrait cost-1"><img src="data:image/webp;base64,UklGRiYIAABXRUJQVlA4WAoAAAAQAAAAQwAAQwAAQUxQSDUAAAABL0CQbePPvO3XiIg4/wdFkaRGXAIwwZ8kBtCAf0NjIBXR/wmoh68KnsGNc/0zENwol/XwBQBWUDggygcAADAeAJ0BKkQARAA+bSqORaQioRj+RRhABsS1AFSWoKpPC38l/MPQxr/+a3TE69tT0dbeDnZP9dkqvTEVnTwV8WPpSVScR9QH3XmT3y/EDUI9cb4LBngtPEJoAeKLny+r/YJ/mf9233pLrDSY7Pg99dHTzYbUoPz6KkejRpkIfmdep4rR7w+hJ3khmdAY9Nue374kSETWSO4CuZOtE0RFecPaFal/ZDAVNGJ5kW9I/AHzudYEWjZRdzn0RWazY81mRX61N3ygrvyx7D2BkLbT1NdXh1ZobtXK6TrmaeQN8Me+wAtodEfjsUyp9vZA7ncfdZAlYafvSl4JBoAA68ERlH+fsuf26h/AdD1qJDu+6JFvW8nXovJjkpXV4sLUr4E/Mf6+D8J3O2biqsRPhctu1NJVdbVzeRW6Wzrz39Blfq0vilHCRF5glFP5vlrYmTwROPxoV+5P3IaWuALX+bQO4/vZIH14wAE9Wbj3ecx6xxAlNezAQtH3Dd5Fs+ZpkqZzYwSVh7lUNmpnHq6iOl3Zvw0Gxy2yMgY6N95UaINJWGUHhaylX9XpkxB9LEuuezgr8RSkFXTFua/xUY8WKn/wdVdMS2yJ+q0CN3GCGuY6qpCgbDQEo3D/uEPfhaEezxEAalUDl4H146pIjMxgPMf80Wf3ljMTTGFdJGc73338MshHU/owsy/c2sfXSLW18JTEBQ+WfiRM469i2deJ+Q+W4IXlsWPH1TqiSKNkDskyZ3ODqSWLUMbJBgmu+3mLCKPxOQtEJ4XPBx1FmwX2Ht5JXUm6wOKwpsKcIEWrdj8SjbupXn8qEfNurD0DDAyElc42DV1es6k0xLk7CfPz//Z7PXb6+blOhwzVzO02GNP8f7NTzZokLSTTtE0n+ffDdbXheblt+5eyfOGMEEb2XA7l+fOtN8vf+g/fPxRwJr12V54NJrfcVDxjCdn7BhiV9IMHXidBAFAVsFCyf+LED9zmj2ovMttKP/j/mmIctAJ/upyTN0HXONZ5DDn4RnlpUV2mejuR8neOHkswAAxD8Mtu9hUyM8xgxC2Pbm8Gst13bQ+IVeBVRb5OXlbbpxcej+mgrg2Q/HYEJDcYnQhl/bsnvSPcJTtMvjLphB0h64vcJGyoH531eqiF6ZOSkh/QzjwupkOdT6B3mXu6/VpVQRdww5etLds8j8kW+sXR4hd9oXSax0G8Heh+5WDo5OLj/dT+RrvVNhjXh2NL+a/CHW63dpQpFF4XRwuatifPEQ87GmSAz52ffg/FjWVPsya53I6mZFEtvmxcTJy9o99HDPyROkpaPRagApZKod5zunXaku7bI8pcCnQH7M1rAvczB3alHl8nfRH2hIl3wBFt9dEdN+20b1Waa1Fg2ASGievxrlXkNmafHBDInlKOKlKrCDmLl9kc+Jjp392APLlkq3JLvDBH+VLmKlA/7vVUM7ZnEDFq6ZZehN5xFnAPXTZr3peL0PMwb4Z52fEGvPbQ+uYwaNDU+L8B0n9b/zO8d17v1HtVuIlZ0u6SiGHQerxErGz3VWFF8vVZmG8mswIPjKqjBsVIflVEXnZ0mvWRbqJ2YeY4CeGIkyxP93/AX1NwO9PqeA7sW5Z+K/zO92SIjL1R4EPRhJb5eR8a8V+0s+UyT1CUBmahSXvRKssJGJjaiWL+dIWTLhjcnwHNt4YZgNvwV28/mW4OgsF9LS5gEDBzLqCPCqciR9YrCDCZ6c7DMD4W6046+1v0xawA1WtdvPHddtmMgLOxNKR6SU8MS2z3slOsBBhGyC/mYlmpwSJP4T7sjUXp2CbfJuMBSOgryKm+KiqobBOfitL3qnjtT0pqieNB2KMmMLfYZ9ZP2H7Di2+SMSZFELgM/7NHS/Obv7BFxPcrLel/6LvRpVBt92dsAxYuyuzkXsZUfgoEecH/UI/2/0Zt+93A+t/Xg7Rs7zsJ5EXcaWK0WmpIPtURAcxUFxNYCWUx/2mQlMVu/id7zTVvRl8Dlq6QQYe7ewL4GOo56VstLUisUng/A55JUGuJd/QBSWNLZCdyflwnSNz9DNpH+5lLCVEUzh31ePEEsP1a8+C5KDI7thGg0Mfyz97cZSWzSlc7t30l/YxDvNCmAMnvEOLctNMYnJtHvuRoyVMQsMqeh9aCVKDrHKOkLst+0sxsCdUhgYteKw9nkrxb085EL36J1QBbHUaH7Zltwpi9zK5VtdZMG36zIRewUFxF/Izh445fEUXmZQONkD2e97PdGEqbLfafVpVaLGoOQYA9uRgatRjYDXNzcBz8UazYHNn7OaZR7dQcsd3NBRLmT7Vbhuvh9Yv7QkPdQSPBqujrncExLtL5pFy5tQuTmxE4Bwy7Moq2bmULo5jJG5+BfuaulA3MtCkyJgYxnZ72AhX3LhlhfidNIXJ6MTNpTGDH/tg1PP4SMhgvonlwseaAEtn5TZRxAovzaCGSDEzhSm+pcTYg+CDurF82s0yETbi8GsC0WvthySar35U2URmcRmMpQdbWUFeOlVV/KQ4S/yW//As5HCMgfiChHgJq40obBcY9goQJQeS1y2XW477Hqs0uz2Azk4AHrPZNGIqKxUe8OiVZ0AOYvNoQfh2atYNAf7k4/twcrSAUm06QueR8HQWicCfzxwlWKREy/3ynZclu3FEanbo7cQAAAAAA" alt="" width="39" height="39"><span class="price" aria-hidden="true">1</span></span>Elise<span class="visually-hidden">, 1 vàng</span></li>
@@ -593,6 +625,7 @@
                 <li>Tích Phấn Khích sau giao tranh theo cấp sao và tham gia hạ gục để đổi thưởng</li>
                 <li><strong class="effect-milestone">Mốc cao</strong> · Tích Phấn Khích nhanh hơn</li>
               </ul>
+              <p class="economy-note">Mốc 2 · Ghép Ziggs với một tướng Hyperpop đã mở khóa để tích Phấn Khích. Một số mốc thưởng cho <span class="effect-stat effect-stat--gold">vàng</span>.</p>
             </td>
               <td class="lineup" role="cell"><ul class="champions" aria-label="Tướng thuộc Hyperpop">
                 <li class="champion" data-champion="kobuko" data-search="Kobuko" title="Kobuko · 1 vàng"><span class="portrait cost-1"><img src="data:image/webp;base64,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" alt="" width="39" height="39"><span class="price" aria-hidden="true">1</span></span>Kobuko<span class="visually-hidden">, 1 vàng</span></li>
@@ -636,6 +669,7 @@
                 <li>Cả đội hưởng một nửa hiệu ứng bản phối</li>
                 <li><strong class="effect-milestone">Mốc 4</strong> · Cường hóa bản phối</li>
               </ul>
+              <p class="economy-note">Mốc 2 · Ghép Illaoi với Braum hoặc Draven để mở Bàn Phối Nhạc. Phân bổ Đề-xi-ben vào ô <span class="effect-stat effect-stat--gold">vàng</span> để có cơ hội rơi vàng khi tướng Illbeats hạ gục.</p>
             </td>
               <td class="lineup" role="cell"><ul class="champions" aria-label="Tướng thuộc Illbeats">
                 <li class="champion" data-champion="illaoi" data-search="Illaoi" title="Illaoi · 2 vàng"><span class="portrait cost-2"><img src="data:image/webp;base64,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" alt="" width="39" height="39"><span class="price" aria-hidden="true">2</span></span>Illaoi<span class="visually-hidden">, 2 vàng</span></li>
@@ -886,6 +920,7 @@
                 <li><strong class="effect-milestone">Mốc 3</strong> · Thêm <span class="effect-stat effect-stat--mana">Năng Lượng</span></li>
                 <li><strong class="effect-milestone">Mốc 4</strong> · Cho <span class="effect-stat effect-stat--gold">vàng</span></li>
               </ul>
+              <p class="economy-note">Mốc 4 · Ô hào quang tạo <span class="effect-stat effect-stat--gold">vàng</span> khi hiệu ứng của ô kích hoạt. Cần thêm 1 điểm hệ ngoài 3 tướng Quản Lý.</p>
             </td>
               <td class="lineup" role="cell"><ul class="champions" aria-label="Tướng thuộc Quản Lý">
                 <li class="champion" data-champion="alune" data-search="Alune" title="Alune · 4 vàng"><span class="portrait cost-4"><img src="data:image/webp;base64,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" alt="" width="39" height="39"><span class="price" aria-hidden="true">4</span></span>Alune<span class="visually-hidden">, 4 vàng</span></li>
@@ -1078,6 +1113,7 @@
                 <li>Mặt A · Akali True Damage tạo <span class="effect-stat effect-stat--gold">vàng</span></li>
                 <li>Mặt B · Akali True Damage <span class="effect-stat effect-stat--heal">hồi Máu người chơi</span></li>
               </ul>
+              <p class="economy-note">Mốc 1 · Akali True Damage tạo <span class="effect-stat effect-stat--gold">vàng</span> khi đĩa True Damage ở Mặt A.</p>
             </td>
               <td class="lineup" role="cell"><ul class="champions" aria-label="Tướng thuộc Freestyle">
                 <li class="champion" data-champion="true-damage-akali" data-search="True Damage Akali Akali True Damage" title="True Damage Akali · 5 vàng"><span class="portrait cost-5"><img src="data:image/webp;base64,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" alt="" width="39" height="39"><span class="price" aria-hidden="true">5</span></span>True Damage Akali<span class="visually-hidden">, 5 vàng</span></li>
@@ -1094,6 +1130,7 @@
                 <li>Tính tổng sát thương cả đội, Miss Fortune được tính gấp ba</li>
                 <li>Vượt kỷ lục · Nhận thưởng</li>
               </ul>
+              <p class="economy-note">Mốc 1 · Vượt kỷ lục sát thương cùng Miss Fortune. Một số mốc thưởng cho <span class="effect-stat effect-stat--gold">vàng</span>.</p>
             </td>
               <td class="lineup" role="cell"><ul class="champions" aria-label="Tướng thuộc 8-Bit">
                 <li class="champion" data-champion="miss-fortune" data-search="Miss Fortune" title="Miss Fortune · 5 vàng"><span class="portrait cost-5"><img src="data:image/webp;base64,UklGRnQHAABXRUJQVlA4WAoAAAAQAAAAQwAAQwAAQUxQSDUAAAABL0CQbePPvO3XiIg4/wdFkaRGXAIwwZ8kBtCAf0NjIBXR/wmoh68KnsGNc/0zENwol/XwBQBWUDggGAcAADAdAJ0BKkQARAA+bS6TRaQioZcNFWxABsS2AE6ZUH8b5vzO7G/ltxgLjYq9Tu3w51Dzot+G3pWvNPs3gv5DPYksxuC1C+1d+P4n6hDy+jPxWaYmar5PPrP2BwnNzxVnhIp5VrJTIJb6zHGsCZ40sGIaY0rcRX6iT0BAsCnVLNMai0E8XHiQQm8hoVZE676iLAeKN/VfdOuqHQ7FIDXNAnhvS+QnRFQLes7KYtx7UcEXO5ljLC25p/n0csz96aLnSniPujRRN5Q/mm3sp3UZdccdINL6AknckJinjOiFD0bjqs3/uBb/FFOF/lfHTUCBtgkAAP7MSKiOllhEDspUp7wxoplJu7Ml3Gvul7J4MNt/OnsuFIJl34ZnmcZvlld5DK1Vcvi+k3T6t/UYuP1YEe9jrNC0yUbqZsRNv/U6qC4NkaspzgRRcJRi+ON1OruUxS0SbJqfP2smzaIBZ8WIhDVrbsK2KOCQ0/Lre7T+U/GvyGuy0pSbugefDU1KvmaYhKjvSJX0KRRFOf+CaS8kvDTbXjRl/jP8ze0VXSBAICWwExxvYublexK89udgxixNcutQ1p5t706FzZgmontLNlC+P8l2XJ+nWZC8x9UYrrcksPrPTTZ3L6obpsHIeB/lO/5KQDx6bnNMDYzgdIn52HNQBnTKUpnHqZ9ZJDzxzaQy0W1q6GTx1HXBMuOZcirLN4L70qUz9rJamkNodrUKJbfE4ihrzcnJHElSBITmT4q3yNV9l8+P5fT0q/8OrP0PpRFzxJNQjF8HIL/rjSIoWYkpNsPTDtUTWVmnRJ44l3F+FphN63crGnM2k7IVtltVn5GyNkO28boVw+eEZA6ukrJ2z1z7xid8UJTqkpF96NkP+xY/3GDIVFYTxrQSGo7KifCb+2hKb67ZXcmU4mkD27nat8VcYbVG+WAaWpRvNrE9PrgbGxu7Umg6dOlW8M68VqAE367B3+DPzRdeV/f9T0txStN+HBXAINP4ELJYkJegNHlpWaiSaGjlQc6HHeZBBmMRJluB1FdmU3BWtONHktUhuekv0T85d32RhN+C1Op8/GRug8Oc+jsT6vzVR7goNcXwdr/HHHsUlbHzJhfwxb77lEUAiQ6YCmbD7jC4SuHFnkIaFvhorKQ+9vwXtBb9FvChQoVd4QlaNIoE05mc7Bys6JaJtd3zcr9J9T0CFkvV1fYRHVIiJSW2nVdv1PoSxIOJC8DmNRFwxpAp4E21gcKwXPLLsGjOcMkcrZHxc1LSsEVhcV+ZArvK1Oyxg1ucGIyQaUxi8LCHscGXjx23g7E3XTtvX3ejIejoBA0q5SQ0JM31rBdxO6cLZQACsVhQms8YX48ttfU40uqnW5hPbfw6By1rTqFZtaC6Bs+kepNY52ttj6Xya7dk7isq/rrRNYGQPy7u1TJZV+/swMUA0HC6EoyG2DAI/6lN/rqp/W1TpiAdDWDmLcNnD/+B8qxAUBrnQh0M6wTGxlPilKnoSsNS3GoHuXxtXCOjrcRD6GnSOnBD263nguVtQoJIqyew24A7YRiggQjY4Q1AVNi/f07ESdvmIKYoZymNgfH+gDd9EtV4DMaNsKN32h2En6xM7cBrT4hed/V0g+VycqQHG52b8ps+2wdSSmQBv40F8pndR3AFqC2CxbjgKIxEb7IF8n9bqC9xKzlox9y71DLp+RRYwrYajxrOUOKcDMORpR2xphAPsU9+LOqozkpV0tIhZ1GoFUZ9FXLCiUXg9yYVZYqVmskcylwih9I6mYwzSpAJUpBfrkwzJ8fYIDecj3Zfp4j/6KjP/BT+lFSP/oRl4xWdLHtRGeW7HFTAdxKyfrbXOo9XnarI5gaUqNkc1MBlvVNoMOcgGHHC9hDEnTnNVusrdGlsEUkxtTsQ4OAEVTgZfuXBsjEAykjMW2ZdV1NB7iaflFjgqbfl4gVZEX4W9Ix3yKBndkPg6p50s8dVdtZ51FUDDwZqx8kYPtJQIuc4uGAWE5oUq0sksHAnP75pz7Vkr0K7Z4Xn6MQ38O+n+yIcvU4Zjf1sRk9Gp4DF/ehLM+zIBFq6HZsRzqDNeHGAFJclVvHcurKZA0LBj7jcHp7E9oAFnzDkqkFwW5DVAvQabGC2+gGXemkWDdDrtLqiNLJGsxB5XU2w+S5507TdUtISePYRR5cHjRPGBMMAyuJZP5/vrHp6gPIZvUBuk74VdlvlMuKwJvorRbvSSXtapt2TX/ZljHeF3gS87/GbdsJTyUcMrFwzLLdH69yahW40wNWNOOfp37TdB5SIeBSCtz/2p5tvShNPg4SyX1WymBRaKifaADcudTlbewxNBie1OJgln9Mqe5PlcSByZU+Uu0UCHb9ScBBciT/pHoUadX5OOuYamZooR5ECLoQfkxdiJgbZgd5gnfZWHAsQsiNwDogH7DCRwVGwAAA=" alt="" width="39" height="39"><span class="price" aria-hidden="true">5</span></span>Miss Fortune<span class="visually-hidden">, 5 vàng</span></li>
@@ -1313,6 +1350,7 @@
                 <li>Có 1 tướng 3 sao · Seraphine lên Tân Binh</li>
                 <li>Có 4 tướng 3 sao · Seraphine lên Siêu Sao</li>
               </ul>
+              <p class="economy-note">Mốc 1 · Mở Seraphine bằng 4 lần làm mới cửa hàng trước đi chợ Giai Đoạn 2. Seraphine tặng tướng sau giao tranh. Khi có 4 tướng 3 sao, thưởng Siêu Sao có <span class="effect-stat effect-stat--gold">vàng</span>.</p>
             </td>
               <td class="lineup" role="cell"><ul class="champions" aria-label="Tướng thuộc Ca Sĩ Độc Lập">
                 <li class="champion" data-champion="seraphine" data-search="Seraphine" title="Seraphine · 2 vàng"><span class="portrait cost-2"><img src="data:image/webp;base64,UklGRsQFAABXRUJQVlA4ILgFAABwGgCdASpEAEQAPm0wkkakIyGhKlQNKIANiWQAqDcADDSmrV3KA83afPU2/GhAdUX6AHS6V5ji45x/isoIr0gQOoVjA1XyYfWPsFGjeLkDPdT7+q99107DwSfTaAtC9iSsgORoGB98LUxV+f/hyfqrenI6vx922/aIdsMPh3TjepMtdB8WV0Ocj2xrbmpeQZY/PsVAMEZhXQEsCI3eneqMsv3Tn4V/HvUMbEgF6ufWE5RbrSPs65/AjlAAT+6IndIqnOV+egHN8f2jBu/KflKWt6smWJjCiy9BE/LgAP7683x7ZITwlCD93z/LCNOUAfHuaVfBD+09TsLf2oLjPqfug4hAjxGQ9cw/183hG0ZN//42XH+fH7A7dHUK6+FACosfVQv8lFzWXJnqQO48Pw/Ho5iIkeAWmspaGwroBMsSJoHJoX3+bSGbFAaX3iUWWbapR4ee+lDqXgnFLvy4cmX+jvEAz6mJkquOfd6ROBnSdrOc/6+YB8ClOyno/rr0cOJB3cLnl04z6T5gv+Egl00MDMUAlSxuh7Lp8rnF2sYydWQQ2N3Mi9NEb3kYsgNvrJ3Cd+XkX4vP00BJKPGueoo6v0cMRRH7RNYg/46vnQ1iM5bg89ExL2FIbyJ1jJleQE5bcWAl6c84985Ntt1SQqWNhzgnez84wk9oQdt5317XkZv3khm8TYBhbDIj/QecZ3N6q3lsviz7/7wd0TVDNNeSS8RPe6T2TBD3/hB8IOkm8pZYEml35EJqbkqFh/IXEoGuk/M1amTDB0CTVJaM9MBElzlg/z9f52t1bzFtQMaOhG5weQu6uqnEPfELrKcuU8+wDKE6lrKCG4DNjepPcOIPhoWZG5DuYzA9ZaDic5NvqnVAjfjLWSffCGunsfNFA2t8Xt7pWNc3z3m7OXgXLYeZsJccnIkHr41sVWVQixmsfuoZ0Oahtxi+XhjHxPBGGX+X+C6LOjJLe/kT838AuCIJVxooIRGIDdQIDlH9lpODOHoNa3KWPbikG4yfk9Ao7UwAq1fCoMxUGclL3u9Q+mB7MEtfRVmHz8379apj7PQFhJqe+CRJp2CVUC+jtxi0BKtaex4Cn/b6QRobXjCd6w6lvwqHcmjG8GLSQI3oHpj/gM8OPy/F6jTDHnzYNMWAgslO/3y5WAbhzpqfn/SN+U0+veY703XO/dLl3bJ8tVlwC30Ysw1QEWek9Z0lOLqTUG3M96mWhr23Cb2MZkvfdCFPedy+WJmvrPZr5sWo1pMT4sm1AXvYry3urqgAkiY4RnqUDTyChlvkEc7oXmIWA3N5oFoY1zc9tc5TUA6dKAzpRogwb+atnFd3q5HMgsSSQms2H/ZDRCtRpbnOIJ/mSQhq1CzUlwwJcz4rhj4BQv9YVFURwPRJa10gaQDIOVxgnqsfinVlc3GQ+atc+fJJ4v0vX2ENj/ytCJ7vPKMiMEb6NNgkeAq1veR36FPic2CQMI0IUUNbWiqbbvEd7eZgumzIpDjrg5KSi6zYZPgK+wcoUmf6bdsXWNmCj0NoQ2jVqLNtV1u7QhGtu4kWqQz+Rjt9X1bRSFfp4Gm2S95sbr3e3KXaPzRF3GeSQZeEU1jJ38nyb1UbV0s3erjYcoaG0WiVINS9nN9OxzVfLwf15iwK3uNufzhVvuc0LQJaGjKkpm6f7GI0vsWFde3JffPQvNb7xb5IsmtxN1nyoUhLe6FXJghcPC0CFE/9b/u/md/s5MU6eqDvtKRFNH1N8bx1ZJ5ipSwDUcIK5A4LVfz6BBSFHcEZVQkdvV/C1Vh4kbAtI5rDkHyMbhkU+JkQXf48nIb/qg7V+iENlNj6znazZAo1zfGfQFlUasgGJgtpdJamew+X/qEFzfOnulcTNmj2QCmj4vSQVPyMufT/l+w3xEX9kICu3AtWwIvXfM9AGqw0bRe9Q/jfB2TRzhn+wDwEaqd4I3T0JFGgAAA=" alt="" width="39" height="39"><span class="price" aria-hidden="true">2</span></span>Seraphine<span class="visually-hidden">, 2 vàng</span></li>
@@ -1320,8 +1358,8 @@
             </tr>
           </tbody>
         </table>
-        <p id="empty" class="empty" hidden>Không tìm thấy tộc/hệ phù hợp.</p>
       </div>
+      <p id="empty" class="empty" hidden>Không tìm thấy tộc/hệ phù hợp.</p>
     </main>
     <aside class="unit-details" id="unit-details" role="tooltip" hidden>
       <div class="unit-detail-head">
@@ -1468,12 +1506,16 @@
     const status = document.querySelector("#status");
     const empty = document.querySelector("#empty");
     const table = document.querySelector("#traits");
+    const traitFrame = table.closest(".table-frame");
+    const overview = table.closest("main");
+    const economyUnits = document.querySelector("#economy-units");
     const filters = [...document.querySelectorAll("[data-filter]")];
     const normalize = text => text.toLowerCase().normalize("NFD")
       .replace(/\p{M}/gu, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "");
     const rows = [...table.querySelectorAll("[data-group]")].map(row => ({
       row,
       group: row.dataset.group,
+      economy: Boolean(row.querySelector(".economy-note")),
       names: [
         row.querySelector(".trait-name").textContent,
         row.dataset.alias,
@@ -1485,18 +1527,33 @@
     function update() {
       hideDetails();
       const query = normalize(search.value);
+      const isEconomy = active === "economy";
+      table.classList.toggle("economy-view", isEconomy);
       let count = 0;
-      for (const { row, group, names } of rows) {
-        const match = (active === "all" || active === group) &&
+      for (const { row, group, names, economy } of rows) {
+        const match = (isEconomy ? economy : active === "all" || active === group) &&
           names.some(name => name.includes(query));
         row.hidden = !match;
         count += Number(match);
       }
       table.hidden = count === 0;
-      empty.hidden = count !== 0;
-      status.textContent = active === "all" && !query
-        ? `${rows.length} tộc/hệ · 94 tướng`
-        : `${count}/${rows.length} tộc/hệ`;
+      traitFrame.hidden = count === 0;
+      let championCount = 0;
+      for (const { card, name } of economyCards) {
+        const match = isEconomy && name.includes(query);
+        card.hidden = !match;
+        championCount += Number(match);
+      }
+      economyUnits.hidden = championCount === 0;
+      empty.hidden = count + championCount !== 0;
+      empty.textContent = isEconomy ? "Không tìm thấy tộc/hệ hoặc tướng tạo kinh tế phù hợp." : "Không tìm thấy tộc/hệ phù hợp.";
+      if (isEconomy) {
+        status.textContent = `${count} tộc/hệ · ${championCount} tướng tạo kinh tế`;
+      } else {
+        status.textContent = active === "all" && !query
+          ? `${rows.length} tộc/hệ · 94 tướng`
+          : `${count}/${rows.length} tộc/hệ`;
+      }
     }
 
     search.addEventListener("input", update);
@@ -1576,6 +1633,26 @@
         item.append(button);
       }
     }
+
+    const economyCards = [
+      ["qiyana", "Khi vòng đổi sang màu vàng, tung chiêu nhận 1 vàng."],
+      ["illaoi", "Tung chiêu trong giao tranh tích Danh Vọng. Sau khi đạt Đĩa Bạch Kim, mỗi lần tung chiêu rơi 1 vàng."],
+      ["bard", "Trang bị Sừng Du Hành của Bard. Khi mang Sừng, Bard tạo XP mỗi lần tung chiêu."],
+      ["twisted-fate", "Làm mới cửa hàng trong vòng. Đầu giao tranh, nếu rút được bộ 1 hoặc 2 lá cùng loại thì nhận vàng."]
+    ].map(([slug, summary]) => {
+      const { name, cost } = units[slug];
+      const card = document.createElement("li");
+      card.className = "economy-card";
+      const portrait = table.querySelector(`[data-unit="${slug}"]`).cloneNode(true);
+      const text = document.createElement("p");
+      const costLabel = document.createElement("span");
+      costLabel.className = "economy-cost";
+      costLabel.textContent = `${cost} vàng`;
+      text.append(costLabel, summary);
+      card.append(portrait, text);
+      economyUnits.querySelector("ul").append(card);
+      return { card, name: normalize(name) };
+    });
 
     let anchor = null;
     let pinned = false;
@@ -1666,23 +1743,23 @@
       }, 200);
     }
 
-    table.addEventListener("pointerover", event => {
+    overview.addEventListener("pointerover", event => {
       const button = event.target.closest(detailTriggers);
       if (event.pointerType !== "touch" && !pinned && button && !button.contains(event.relatedTarget)) showDetails(button);
     });
 
-    table.addEventListener("pointerout", event => {
+    overview.addEventListener("pointerout", event => {
       if (anchor?.contains(event.target) && !anchor.contains(event.relatedTarget)) dismissAfterLeave();
     });
 
     details.addEventListener("pointerenter", () => clearTimeout(closeTimer));
     details.addEventListener("pointerleave", dismissAfterLeave);
 
-    table.addEventListener("focusin", event => {
+    overview.addEventListener("focusin", event => {
       if (event.target.matches(detailTriggers) && event.target.matches(":focus-visible")) showDetails(event.target);
     });
 
-    table.addEventListener("focusout", event => {
+    overview.addEventListener("focusout", event => {
       if (event.target === anchor && !pinned) dismissAfterLeave();
     });
 
