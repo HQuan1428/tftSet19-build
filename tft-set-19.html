@@ -266,6 +266,19 @@
       object-fit: contain;
       margin: 0 auto 4px;
     }
+    .matrix-trait-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: 3px 0;
+      border: 0;
+      border-radius: 6px;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .matrix-trait-trigger:hover, .matrix-trait-trigger[aria-expanded="true"] { color: var(--accent); }
     .matrix-table .matrix-champions { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
     .matrix-champions .unit-trigger { width: 44px; color: var(--text); font-size: .72rem; }
     .matrix-empty { color: #897f99; }
@@ -452,6 +465,14 @@
       overflow-wrap: anywhere;
     }
     .unit-details p { margin: 0; }
+    [data-trait-details] .tiers { margin-top: 10px; }
+    .trait-detail-effects, .trait-detail-roster {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+    .trait-detail-effects .effect-list { gap: .55em; }
+    .trait-detail-roster > strong { display: block; margin-bottom: 7px; color: var(--accent); }
     .unit-detail-head { display: flex; align-items: center; gap: 10px; }
     .unit-detail-photo img {
       display: block;
@@ -623,7 +644,7 @@
       </div>
       <section id="trait-matrix" aria-labelledby="matrix-heading" hidden>
         <h3 id="matrix-heading">Ma trận tộc/hệ</h3>
-        <p id="matrix-help">Hàng là tộc, cột là hệ. Cuộn ngang để xem thêm, các hệ độc nhất nằm sau hệ thường. Chọn chân dung để xem chi tiết tướng.</p>
+        <p id="matrix-help">Hàng là tộc, cột là hệ. Hệ độc nhất nằm ở cuối cả hai trục. Cuộn ngang để xem thêm và chọn icon hoặc chân dung để xem chi tiết.</p>
         <div class="matrix-scroll" role="region" aria-labelledby="matrix-heading" tabindex="0">
           <table class="matrix-table" aria-labelledby="matrix-heading" aria-describedby="matrix-help"></table>
         </div>
@@ -1707,6 +1728,14 @@
           <p data-detail-unlock-text></p>
         </div>
       </div>
+      <div data-trait-details hidden>
+        <div data-trait-tiers></div>
+        <div class="trait-detail-effects" data-trait-effects></div>
+        <div class="trait-detail-roster">
+          <strong>Tướng</strong>
+          <ul class="champions" data-trait-roster aria-label="Tướng thuộc tộc/hệ"></ul>
+        </div>
+      </div>
       <div data-quest-details hidden>
         <div class="unit-ability">
           <strong class="unit-ability-title">Lõi cần chọn</strong>
@@ -1903,7 +1932,8 @@
       table.classList.toggle("economy-view", isEconomy);
       let count = 0;
       for (const { row, group, names, economy } of rows) {
-        const inGroup = active === "all" || active === group || (active === "he" && group === "solo");
+        const sharedUnique = group === "solo" && (active === "toc" || active === "he");
+        const inGroup = active === "all" || active === group || sharedUnique;
         const match = (isEconomy ? economy : inGroup) && names.some(name => name.includes(query));
         row.hidden = !match;
         count += Number(match);
@@ -1940,9 +1970,13 @@
     }
 
     const details = document.querySelector("#unit-details");
-    const detailTriggers = "[data-unit], [data-quest]";
+    const detailTriggers = "[data-unit], [data-quest], [data-matrix-trait]";
     const championDetails = details.querySelector("[data-champion-details]");
     const questDetails = details.querySelector("[data-quest-details]");
+    const traitDetails = details.querySelector("[data-trait-details]");
+    const traitTiers = traitDetails.querySelector("[data-trait-tiers]");
+    const traitEffects = traitDetails.querySelector("[data-trait-effects]");
+    const traitRoster = traitDetails.querySelector("[data-trait-roster]");
     const questAugment = questDetails.querySelector("[data-quest-augment]");
     const questTask = questDetails.querySelector("[data-quest-task]");
     const detailPhoto = details.querySelector("[data-detail-photo]");
@@ -2011,30 +2045,41 @@
       for (const { row, group } of rows) {
         const unitsBySlug = new Map([...row.querySelectorAll("[data-unit]")].map(button => [button.dataset.unit, button]));
         axes[group].push({
+          slug: row.dataset.trait,
           name: row.querySelector(".trait-name").textContent,
           icon: row.querySelector(".trait img"),
           units: unitsBySlug
         });
       }
 
-      function addHeader(row, scope, label, icon) {
+      function addHeader(row, scope, trait) {
         const cell = document.createElement("th");
         cell.scope = scope;
-        if (icon) cell.append(icon.cloneNode());
-        cell.append(label);
+        if (trait) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "matrix-trait-trigger";
+          button.dataset.matrixTrait = trait.slug;
+          button.setAttribute("aria-controls", "unit-details");
+          button.setAttribute("aria-expanded", "false");
+          button.append(trait.icon.cloneNode(), trait.name);
+          cell.append(button);
+        } else {
+          cell.textContent = "Tộc / Hệ";
+        }
         row.append(cell);
       }
 
       const roles = [...axes.he, ...axes.solo];
       matrixTable.style.setProperty("--matrix-columns", roles.length);
       const header = matrixTable.createTHead().insertRow();
-      addHeader(header, "col", "Tộc / Hệ");
-      for (const trait of roles) addHeader(header, "col", trait.name, trait.icon);
+      addHeader(header, "col");
+      for (const trait of roles) addHeader(header, "col", trait);
 
       const body = matrixTable.createTBody();
-      for (const origin of axes.toc) {
+      for (const origin of [...axes.toc, ...axes.solo]) {
         const row = body.insertRow();
-        addHeader(row, "row", origin.name, origin.icon);
+        addHeader(row, "row", origin);
         for (const role of roles) {
           const cell = row.insertCell();
           const common = [...origin.units].filter(([slug]) => role.units.has(slug));
@@ -2085,6 +2130,9 @@
       details.hidden = true;
       detailPhoto.replaceChildren();
       detailTraits.replaceChildren();
+      traitTiers.replaceChildren();
+      traitEffects.replaceChildren();
+      traitRoster.replaceChildren();
       anchor = null;
       pinned = false;
     }
@@ -2126,6 +2174,30 @@
       detailUnlockText.textContent = unlock || "";
     }
 
+    function renderTrait(slug) {
+      const row = table.querySelector(`[data-trait="${slug}"]`);
+      detailPhoto.replaceChildren(row.querySelector(".trait img").cloneNode());
+      detailName.textContent = row.querySelector(".trait-name").textContent;
+      detailPrice.textContent = row.querySelector(".group-name").textContent;
+
+      const tiers = row.querySelector(".tiers").cloneNode(true);
+      for (const trigger of tiers.querySelectorAll("button")) {
+        const tier = document.createElement("span");
+        tier.className = trigger.className;
+        tier.dataset.rank = trigger.dataset.rank;
+        tier.append(...trigger.childNodes);
+        trigger.replaceWith(tier);
+      }
+      traitTiers.append(tiers);
+      traitEffects.append(row.querySelector(".effect-list").cloneNode(true));
+      for (const button of row.querySelectorAll("[data-unit]")) {
+        const champion = document.createElement("li");
+        champion.className = "champion";
+        champion.append(...button.cloneNode(true).childNodes);
+        traitRoster.append(champion);
+      }
+    }
+
     function showDetails(button) {
       clearTimeout(closeTimer);
       if (anchor === button) return;
@@ -2133,11 +2205,15 @@
       anchor = button;
 
       const quest = quests[button.dataset.quest];
-      championDetails.hidden = Boolean(quest);
+      const trait = button.dataset.matrixTrait;
+      championDetails.hidden = Boolean(quest || trait);
       questDetails.hidden = !quest;
-      detailPhoto.classList.toggle("quest-photo", Boolean(quest));
+      traitDetails.hidden = !trait;
+      detailPhoto.classList.toggle("quest-photo", Boolean(quest || trait));
 
-      if (quest) {
+      if (trait) {
+        renderTrait(trait);
+      } else if (quest) {
         const trait = button.closest("[data-trait]").querySelector(".trait");
         detailPhoto.replaceChildren(trait.querySelector("img").cloneNode());
         detailName.textContent = trait.querySelector(".trait-name").textContent;
