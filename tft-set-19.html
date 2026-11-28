@@ -425,7 +425,12 @@
       line-height: 1;
       text-decoration: none;
     }
-    .footer-top-link:hover { background: var(--accent); color: var(--page); }
+    .footer-top-link { opacity: .55; }
+    .footer-top-link:hover, .footer-top-link:focus-visible {
+      opacity: 1;
+      background: var(--accent);
+      color: var(--page);
+    }
     @media (max-width: 760px) {
       .footer-content { grid-template-columns: minmax(0, 1fr); }
     }
@@ -1492,7 +1497,7 @@
         <p>Ảnh và dữ liệu trò chơi thuộc Riot Games.</p>
       </div>
     </footer>
-    <a class="footer-top-link" href="#top" aria-label="Về đầu trang" title="Về đầu trang"><span aria-hidden="true">↑</span></a>
+    <a class="footer-top-link" href="#top" hidden aria-label="Về đầu trang" title="Về đầu trang"><span aria-hidden="true">↑</span></a>
   </div>
   <script type="application/json" id="unit-data">
   {
@@ -1887,6 +1892,19 @@
 
     window.addEventListener("resize", trackDetails);
     window.addEventListener("scroll", trackDetails, { passive: true });
+
+    const topLink = document.querySelector(".footer-top-link");
+    function updateTopLink() {
+      const viewport = document.scrollingElement;
+      const lastScroll = viewport.scrollHeight - viewport.clientHeight;
+      topLink.hidden = lastScroll <= 0 || viewport.scrollTop < lastScroll - 2;
+    }
+
+    window.addEventListener("scroll", updateTopLink, { passive: true });
+    window.addEventListener("resize", updateTopLink);
+    const pageSize = new ResizeObserver(updateTopLink);
+    pageSize.observe(document.body);
+    updateTopLink();
   </script>
 </body>
 </html>
